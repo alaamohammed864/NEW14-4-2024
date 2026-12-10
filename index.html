@@ -2,7 +2,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Alaa Mohammed — Engineering the Digital Frontier</title>
-  <link rel="icon" type="image/jpeg" href="../../images/site_icon.jpg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config" data-stitch-original-src="ea12d2bda7247429===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -189,14 +189,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navHome">Home</span>
           </button>
-          <a href="../project-analytics/ProjectAnalytics.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navAnalytics">Analytics</span>
-          </a>
-          <a href="../commit-history/CommitHistory.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navCommits">Commits</span>
-          </a>
           <button type="button" id="openFileViewerTopBtn" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">code_blocks</span>
             <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navFileViewer">File Viewer</span>
@@ -510,7 +502,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">System Overview</h2>
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">3D TWIN</span>
           </div>
-          <a href="https://github.com/alaamohammed864/NEW14-4-2024/blob/main/zubair_3d_v3_complete.html" target="_blank" rel="noopener noreferrer" class="block rounded-DEFAULT overflow-hidden border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+          <a href="./zubair_3d_v3_complete.html" target="_blank" rel="noopener noreferrer" class="block rounded-DEFAULT overflow-hidden border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOezeIhhLkRjtdAC1OXa16-xCHNy2034bVCtblmAEp9peqBihgyzpUziS9gd38eE-S9Bct_qLDs4bSoEvtV4b1SHb_vN9oe3FY4nPUrS9wZv1JHmrgsqoskqYPBm-4FUNTkZGZzlDqeKmlnlIWWYoYGdvSZ-HOVLSB1WhCXcDJ9qzfV9jJAvuBjN-9nV_yrJzpSwEedhpwdH8ypIYtIHghhaXmglhCKf5akjXTZwTFDUIG2vY6PB5BLT3lq73s" alt="Zubair 3D Digital Twin Facility Overview" class="w-full h-28 object-cover" data-stitch-original-src="3451d4c963579f5b===../../images/thumb_zubair_facility.jpg">
           </a>
         </section>
@@ -606,6 +598,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <pre id="modalCodePreview" class="rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md font-label text-label-sm text-dark-on-surface overflow-x-auto max-h-48">Loading repository file source...</pre>
 
           <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+            <a id="modalRunLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-primary-container text-dark-on-primary-container font-medium">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span class="text-label-lg">تشغيل المشروع</span>
+            </a>
             <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
               <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
               <span data-design-text-token="label-lg" class="text-label-lg">View Raw HTML</span>
@@ -624,6 +620,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       const REPO_BLOB = "https://github.com/alaamohammed864/NEW14-4-2024/blob/main/";
       const REPO_RAW = "https://raw.githubusercontent.com/alaamohammed864/NEW14-4-2024/main/";
+
+      // رابط تشغيل الملف: مسار نسبي، فيفتح كصفحة حقيقية على GitHub Pages
+      const runUrl = (file) => "./" + encodeURIComponent(file);
 
       const projects = [
         { id: "pid-simulator", title: "Process P&ID Simulator", file: "pid_3d_professional.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw", category: "pid", badge: "P&ID", description: "Interactive Process & Instrumentation Diagram simulator with live flow routing and 3D equipment telemetry." },
@@ -671,7 +670,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         { id: "enterprise-html", title: "Enterprise Portal", file: "Enterprise.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "ENTERPRISE", description: "Enterprise operations and engineering management portal." },
         { id: "iq-enterprise", title: "IQ Enterprise Hub", file: "IQ Enterprise.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "ENTERPRISE", description: "IQ Enterprise analytics and workflow dashboard." },
         { id: "index-upper", title: "INDEX Portal", file: "INDEX.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "INDEX", description: "Main repository index and project launcher." },
-        { id: "index-lower", title: "index.html Root", file: "index.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "INDEX", description: "Root interactive portfolio index page." },
         { id: "home-html", title: "Home Portal", file: "home.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "HOME", description: "Engineering portal home entry view." },
         { id: "qwen-fixed-v2", title: "Qwen Fixed v2", file: "Qwen_fixed_v2.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive engineering studio build v2." },
         { id: "qwen-0321", title: "Qwen Build 0321", file: "Qwen_html_20260321_m0jbnha8s.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive web engineering prototype (March 2026)." },
@@ -709,6 +707,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const modalDescription = document.getElementById("modalDescription");
       const modalRepoLink = document.getElementById("modalRepoLink");
       const modalRawLink = document.getElementById("modalRawLink");
+      const modalRunLink = document.getElementById("modalRunLink");
+      const modalCodePreview = document.getElementById("modalCodePreview");
+      const modalFileList = document.getElementById("modalFileList");
+      let currentFile = null;
 
       function renderCards() {
         const q = searchQuery.trim().toLowerCase();
@@ -726,9 +728,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         emptyState.classList.add("hidden");
 
         filtered.forEach((p) => {
-          const encodedFile = encodeURIComponent(p.file).replace(/%2F/g, "/");
-          const repoUrl = REPO_BLOB + encodedFile;
-
           const card = document.createElement("article");
           card.setAttribute("data-component-id", "card-interactive");
           card.setAttribute("data-component-type", "card");
@@ -736,7 +735,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           card.className = "group h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden hover:border-dark-primary focus-within:border-dark-primary transition-colors duration-state-change flex flex-col";
 
           card.innerHTML = `
-            <button type="button" class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden text-start cursor-pointer w-full" data-open-modal="${p.id}">
+            <a href="${runUrl(p.file)}" target="_blank" rel="noopener" aria-label="Run ${p.title}" class="relative block aspect-video bg-dark-surface-container-lowest overflow-hidden text-start cursor-pointer w-full">
               <img src="${p.thumb}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" />
               <div class="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
                 <span>HTML5</span>
@@ -744,14 +743,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="absolute top-2 right-2 inline-flex items-center px-2 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-primary font-label text-label-sm border border-dark-outline-variant">
                 <span>${p.badge}</span>
               </div>
-            </button>
+            </a>
             <header class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm bg-dark-surface-container-low mt-auto border-t border-dark-outline-variant">
-              <button type="button" data-open-modal="${p.id}" class="text-start flex-1 hover:text-dark-primary transition-colors duration-state-change">
+              <a href="${runUrl(p.file)}" target="_blank" rel="noopener" class="text-start flex-1 hover:text-dark-primary transition-colors duration-state-change">
                 <h3 data-design-text-token="label-lg" class="text-label-lg text-dark-on-surface">${p.title}</h3>
-              </button>
-              <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.file} on GitHub" class="inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">
-                <span class="material-symbols-outlined text-title-md">open_in_new</span>
               </a>
+              <button type="button" data-open-modal="${p.id}" aria-label="Details and source of ${p.file}" class="inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">code</span>
+              </button>
             </header>
           `;
 
@@ -773,6 +772,24 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         modalDescription.textContent = p.description;
         modalRepoLink.href = REPO_BLOB + encodedFile;
         modalRawLink.href = REPO_RAW + encodedFile;
+
+        // صفحتا "عني" و"اتصل بي" ليستا ملفات قابلة للتشغيل
+        const isFile = /\.html$/i.test(p.file);
+        currentFile = isFile ? p.file : null;
+        modalRunLink.style.display = isFile ? "" : "none";
+        modalRawLink.style.display = isFile ? "" : "none";
+        modalCodePreview.style.display = isFile ? "" : "none";
+        document.getElementById("copySourceBtn").style.display = isFile ? "" : "none";
+        if (!isFile) {
+          modalRepoLink.href = "https://github.com/alaamohammed864/NEW14-4-2024";
+        } else {
+          modalRunLink.href = runUrl(p.file);
+          modalCodePreview.textContent = "Loading...";
+          fetch(REPO_RAW + encodedFile)
+            .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+            .then((t) => { if (currentFile === p.file) modalCodePreview.textContent = t.slice(0, 3000) || "(الملف فارغ)"; })
+            .catch(() => { if (currentFile === p.file) modalCodePreview.textContent = "تعذر تحميل الكود."; });
+        }
         modal.classList.remove("hidden");
       }
 
@@ -829,6 +846,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         searchQuery = "";
         searchInput.value = "";
         setActiveFilter("all");
+      });
+
+      projects.forEach((p) => {
+        const item = document.createElement("button");
+        item.type = "button";
+        item.textContent = p.file;
+        item.className = "text-start font-label text-label-sm text-dark-on-surface hover:text-dark-primary";
+        item.addEventListener("click", () => openProjectModal(p));
+        modalFileList.appendChild(item);
+      });
+      modalFileList.style.maxHeight = "50vh";
+      modalFileList.style.overflowY = "auto";
+      modal.style.overflowY = "auto";
+      modal.firstElementChild.style.maxHeight = "100%";
+      modal.firstElementChild.style.overflowY = "auto";
+
+      document.getElementById("openFileViewerTopBtn").addEventListener("click", () => openProjectModal(projects[0]));
+
+      document.getElementById("copySourceBtn").addEventListener("click", () => {
+        if (!currentFile) return;
+        fetch(REPO_RAW + encodeURIComponent(currentFile))
+          .then((r) => { if (!r.ok) throw new Error(r.status); return r.text(); })
+          .then((t) => navigator.clipboard.writeText(t))
+          .then(() => alert("تم نسخ الكود"))
+          .catch(() => alert("تعذر النسخ"));
       });
 
       document.getElementById("closeModalBtn").addEventListener("click", closeModal);
