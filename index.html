@@ -189,21 +189,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
             <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navHome">Home</span>
           </button>
-          <button type="button" data-nav="projects" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navProjects">Projects</span>
-          </button>
-          <button type="button" data-nav="about" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navAbout">About</span>
-          </button>
-          <button type="button" data-nav="skills" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navSkills">Skills</span>
-          </button>
-          <button type="button" data-nav="contact" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
-            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navContact">Contact</span>
+          <a href="../project-analytics/ProjectAnalytics.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navAnalytics">Analytics</span>
+          </a>
+          <a href="../commit-history/CommitHistory.html" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navCommits">Commits</span>
+          </a>
+          <button type="button" id="openFileViewerTopBtn" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code_blocks</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navFileViewer">File Viewer</span>
           </button>
         </nav>
 
@@ -515,7 +511,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">3D TWIN</span>
           </div>
           <a href="https://github.com/alaamohammed864/NEW14-4-2024/blob/main/zubair_3d_v3_complete.html" target="_blank" rel="noopener noreferrer" class="block rounded-DEFAULT overflow-hidden border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHgTQ3JNEdCQoGp1hYQ1Bngk3hE-qP4JSrjmoS3QG4fJNKaz_HSyX9TKNI99IlgwNDeHUB23bbUhXydXUwHkJ0t6u3pnxWpZEYJZRP15zW8SVqGsP-clSHae691_CjElBYJFC0gkI8upqnnHia5Hcew5fOoX_DHWUCcuIBJ2jvXbEkJw3LdlMftmyuAtVBTGj7okOqjQP0sDYSuI6d2esChLzp41MOGdVZI7oU52D8FQ_H-ir63lKWNzzfLFmU" alt="Zubair 3D Digital Twin Facility Overview" class="w-full h-28 object-cover" data-stitch-original-src="acb9cb0b585b4651===../../images/thumb_zubair_facility.jpg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOezeIhhLkRjtdAC1OXa16-xCHNy2034bVCtblmAEp9peqBihgyzpUziS9gd38eE-S9Bct_qLDs4bSoEvtV4b1SHb_vN9oe3FY4nPUrS9wZv1JHmrgsqoskqYPBm-4FUNTkZGZzlDqeKmlnlIWWYoYGdvSZ-HOVLSB1WhCXcDJ9qzfV9jJAvuBjN-9nV_yrJzpSwEedhpwdH8ypIYtIHghhaXmglhCKf5akjXTZwTFDUIG2vY6PB5BLT3lq73s" alt="Zubair 3D Digital Twin Facility Overview" class="w-full h-28 object-cover" data-stitch-original-src="3451d4c963579f5b===../../images/thumb_zubair_facility.jpg">
           </a>
         </section>
 
@@ -564,161 +560,138 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </footer>
   </div>
 
-  <!-- Interactive Project Inspector Modal -->
+  <!-- Repository File Viewer Modal -->
   <div id="projectModal" class="hidden fixed inset-0 z-50 bg-dark-scrim/80 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
+    <div class="w-full max-w-4xl rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
       <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low">
         <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">deployed_code</span>
-          <h3 id="modalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Project Title</h3>
+          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">code_blocks</span>
+          <h3 id="modalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Repository File Viewer</h3>
         </div>
         <button id="closeModalBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change">
           <span class="material-symbols-outlined text-title-md">close</span>
         </button>
       </div>
 
-      <div class="p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
-          <img id="modalThumb" src="https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw" alt="Project preview" class="w-full h-56 object-cover" data-stitch-original-src="53c93c19f416c454===../../images/thumb_pid_simulator.jpg">
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- File Tree Selector -->
+        <div class="md:col-span-4 border-b md:border-b-0 md:border-e border-dark-outline-variant bg-dark-surface-container-lowest p-gutter-md flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary mb-gutter-xs">REPOSITORY FILES</span>
+          <div id="modalFileList" class="flex flex-col gap-gutter-xs">
+            <!-- Populated inline -->
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-          <span id="modalCategory" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant">CATEGORY</span>
-          <code id="modalFileName" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">filename.html</code>
-        </div>
+        <!-- File Preview & Live Source -->
+        <div class="md:col-span-8 p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span id="modalCategory" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant">CATEGORY</span>
+              <code id="modalFileName" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">filename.html</code>
+            </div>
+            <button id="copySourceBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">content_copy</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Copy Source</span>
+            </button>
+          </div>
 
-        <p id="modalDescription" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant text-pretty">
-          Project description.
-        </p>
+          <div class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
+            <img id="modalThumb" src="https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw" alt="Project preview" class="w-full h-36 object-cover" data-stitch-original-src="53c93c19f416c454===../../images/thumb_pid_simulator.jpg">
+          </div>
 
-        <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
-          <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
-            <span data-design-text-token="label-lg" class="text-label-lg">View Raw HTML</span>
-          </a>
-          <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-secondary-container text-dark-on-secondary-container font-medium hover:bg-dark-secondary transition-colors duration-state-change">
-            <span data-design-text-token="label-lg" class="text-label-lg">Open in GitHub Repo</span>
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
-          </a>
+          <p id="modalDescription" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant text-pretty">
+            Project description.
+          </p>
+
+          <pre id="modalCodePreview" class="rounded-DEFAULT bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md font-label text-label-sm text-dark-on-surface overflow-x-auto max-h-48">Loading repository file source...</pre>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+            <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+              <span data-design-text-token="label-lg" class="text-label-lg">View Raw HTML</span>
+            </a>
+            <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-secondary-container text-dark-on-secondary-container font-medium hover:bg-dark-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="text-label-lg">Open in GitHub Repo</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <script data-stitch-original-script="53c93c19f416c454===../../images/thumb_pid_simulator.jpg|||f02c90d30c9240c9===../../images/thumb_refinery_3d.jpg|||e4630b069c1c0017===../../images/thumb_cad_cam.jpg|||ca901d0615f9e378===../../images/thumb_robotics_control.jpg|||81576eaf31965e37===../../images/thumb_structural_analysis.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||d4ea0d0bc0681047===../../images/thumb_process_control_3d.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg|||fdd4965fd9d24fe2===../../images/thumb_gas_flue_3d.jpg|||c73cce275178c0ad===../../images/thumb_nuclear_engineering.jpg|||04d6631ddbbae07d===../../images/thumb_robotics_twin.jpg|||acb9cb0b585b4651===../../images/thumb_zubair_facility.jpg|||347e43dddd6fb10a===../../images/hero_refinery_globe.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg">
+  <script data-stitch-original-script="53c93c19f416c454===../../images/thumb_pid_simulator.jpg|||f02c90d30c9240c9===../../images/thumb_refinery_3d.jpg|||e4630b069c1c0017===../../images/thumb_cad_cam.jpg|||ca901d0615f9e378===../../images/thumb_robotics_control.jpg|||81576eaf31965e37===../../images/thumb_structural_analysis.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||a8d1d604dcaa3664===../../images/thumb_process_control_3d.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg|||fdd4965fd9d24fe2===../../images/thumb_gas_flue_3d.jpg|||c73cce275178c0ad===../../images/thumb_nuclear_engineering.jpg|||04d6631ddbbae07d===../../images/thumb_robotics_twin.jpg|||3451d4c963579f5b===../../images/thumb_zubair_facility.jpg|||ea468fb81ca1e698===../../images/thumb_distillation.jpg|||a975cf9cab201c62===../../images/thumb_ccpp_power.jpg|||a975cf9cab201c62===../../images/thumb_ccpp_power.jpg|||f7f1519c7ad57a07===../../images/thumb_liftplan_crane.jpg|||0d8de7cd1c75353b===../../images/thumb_particle_vortex.jpg|||0d8de7cd1c75353b===../../images/thumb_particle_vortex.jpg|||3effc94f0c1cebe3===../../images/thumb_smart_pos.jpg|||b8267d06865a7e70===../../images/thumb_triage_medical.jpg|||b8267d06865a7e70===../../images/thumb_triage_medical.jpg|||b8267d06865a7e70===../../images/thumb_triage_medical.jpg|||a7d4577b13ae04c1===../../images/thumb_basra_learn.jpg|||e4630b069c1c0017===../../images/thumb_cad_cam.jpg|||e4630b069c1c0017===../../images/thumb_cad_cam.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||b721001a26a36321===../../images/thumb_physics_sim.jpg|||b721001a26a36321===../../images/thumb_physics_sim.jpg|||b721001a26a36321===../../images/thumb_physics_sim.jpg|||f02c90d30c9240c9===../../images/thumb_refinery_3d.jpg|||3451d4c963579f5b===../../images/thumb_zubair_facility.jpg|||53c93c19f416c454===../../images/thumb_pid_simulator.jpg|||53c93c19f416c454===../../images/thumb_pid_simulator.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||c73cce275178c0ad===../../images/thumb_nuclear_engineering.jpg|||c73cce275178c0ad===../../images/thumb_nuclear_engineering.jpg|||ca901d0615f9e378===../../images/thumb_robotics_control.jpg|||04d6631ddbbae07d===../../images/thumb_robotics_twin.jpg|||8a5c9b3826334f3a===../../images/thumb_enterprise_portal.jpg|||8a5c9b3826334f3a===../../images/thumb_enterprise_portal.jpg|||8a5c9b3826334f3a===../../images/thumb_enterprise_portal.jpg|||8a5c9b3826334f3a===../../images/thumb_enterprise_portal.jpg|||8a5c9b3826334f3a===../../images/thumb_enterprise_portal.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||3effc94f0c1cebe3===../../images/thumb_smart_pos.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||54953acc4e0c5fb6===../../images/thumb_qwen_studio.jpg|||347e43dddd6fb10a===../../images/hero_refinery_globe.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg">
     (function () {
       const REPO_BLOB = "https://github.com/alaamohammed864/NEW14-4-2024/blob/main/";
       const REPO_RAW = "https://raw.githubusercontent.com/alaamohammed864/NEW14-4-2024/main/";
 
       const projects = [
-        {
-          id: "pid-simulator",
-          title: "Process P&ID Simulator",
-          file: "pid_3d_professional.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw",
-          category: "pid",
-          badge: "P&ID",
-          description: "Interactive Process & Instrumentation Diagram simulator with live flow routing, valve state inspection, and 3D equipment telemetry."
-        },
-        {
-          id: "refinery-3d",
-          title: "Refinery 3D Model",
-          file: "oil_refinery_3d_interactive.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDEXbMAtTgv9Br2SaRY-i9hTul163N3W247_2sSkUoGixGU2kLKhRUq7ut1qAHr-rClIrAhUGQj524B533VZ90-LVJVUi_DWh_-I2EulccuuDXw355P2FEpQ4mHIwAdA5P42c5-lpNR2Q0DURcNThg138BJlVLJVIjl5Rfss0icR_1pytpbRFfHrmNp5Bf7fHjI2sAGE3AvmpAj_LiUyD69k1iZ2xA1Z9i4kKcbv5dTCibPMkBTLxZBtleU",
-          category: "3d",
-          badge: "3D TWIN",
-          description: "Interactive 3D petrochemical refinery digital twin featuring distillation columns, storage tank farms, and real-time unit inspection."
-        },
-        {
-          id: "cad-cam-studio",
-          title: "CAD/CAM Studio",
-          file: "CAD_CAM_Studio_Pro1_v31.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDilVHZSV0NXnq1d5uu7nJb0v59LKetzUpMvZt1xhmcI1VMwBBSPL0csLn5M2Nhu0BOORJWsr0tDPgB7Nmws71vB_qMbqP5doTiC2I-zd7KhnU-LyE49fL3CerE_ogfCEKWUAgVFTSKNGadpESke3GiibJa07X3GV-TPrA31beLa8kiuhZ731b2zl3mg8k5DhFQlXjRs7-4gfb4vIHsvv2-EHwTIAhuSdChTeq73hro82UHt0eS6g",
-          category: "cad",
-          badge: "CAD/CAM",
-          description: "Browser-based CAD/CAM machining studio for toolpath simulation, part geometry inspection, and CNC G-code workflow."
-        },
-        {
-          id: "robotics-control",
-          title: "Robotics Control",
-          file: "robot-factory-v2.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrA_4FtGKkcZCWISyfqpBTf3-12pb_rdSQf4H4czcL42DGYlUGStze0cE59j6EIINDYdpmmp7ziDmdUmn7doF9h4ZL9LxAaPQ4pLJlQCoB0iazWAIBUZuNS_GDBuyX6S0yDpxcsWHx8cdtnRUByrPWSBZwuZhfpgcHnn0fvrnc54nCQU3r32hbwNjGK8TR9kZzf7faz-F_EhtkMEH7LR2I3aoqUQIJwr4vhU6YVbNpmmwG7M__ZUQJ9Ds1APJscBmw",
-          category: "3d",
-          badge: "ROBOTICS",
-          description: "Smart factory robotic arm kinematics and automated assembly cell control interface with live telemetry."
-        },
-        {
-          id: "structural-analysis",
-          title: "Structural Analysis",
-          file: "strucal.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCgOj-JBUUSoJCpNaw2IhFdExBjiaLWkc7ups8-slen7vFaEdPJHg0PXnQT1C61gCCtUOFx8K4aGhevZP9RRC_YAt5H3Rmfx73EBwXmR_71ysdv3Rn76TJ67uF5xvpHUS-7nXFy9J6gkq7VXwh4CSwek2V9HiE_ZLkmJkNs31uO5cSSKHNfO7vCcdMmUwifuvtGaJbF0l-lqJrQHw0honl3swfwXgd98jPe93bWoSdx_uxbh6w1smVVUnt-mhD6IddSyK4",
-          category: "cad",
-          badge: "FEA / CAD",
-          description: "3D structural frame load analysis and steel truss stress visualization tool for civil and materials engineering."
-        },
-        {
-          id: "axiom-engineering",
-          title: "AXIOM Engineering",
-          file: "AXIOM Engineering Suite - Single File Application.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G",
-          category: "tools",
-          badge: "SUITE",
-          description: "Single-file AXIOM Engineering Suite integrating multi-discipline engineering calculators, diagnostics, and control views."
-        },
-        {
-          id: "process-control-3d",
-          title: "3D Process Control",
-          file: "cdu04-digital-twin.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDFij7mLofERChN4FuOvIkaP8mwOpbfLBRK7eg2Hhj1cH2c9o1hGlIz-fQXHcEXI0e7CRjqpLx0hFq_Ym23mt4YdcjkkEQbBuayDxObqGUYOuTiXOdy-DA2SOC94Nic2XD8u2KOgHYI0OOcDESYH1UCPHIqFv5L2fS9gyEWMfUyfpL30Qb7ufHsY6igZLAzFT0zBfIaZUskhun2jwgtj2BZvqHnbxdBsbu6nNp2oyw9Sfg0yg6IKr6aei45I3GA4JCH-Q",
-          category: "pid",
-          badge: "CDU-04",
-          description: "CDU-04 Crude Distillation Unit digital twin with interactive pressure/temperature control loops and vessel monitoring."
-        },
-        {
-          id: "iraq-applications",
-          title: "Iraq Applications",
-          file: "Iraq_Apps_Interactive_v3.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDum3HfrTeSwfqddfCb906ygbQe8atq62nkt4WPS7ySGeH_EeZhn9nkyj3iMXoSwziVzl2xG-WOfBj1YQOf2u3df_Jd1kLNiogLQRk95Xr8DcMpCFCeoUfq9F1MZjVdeDHFPw6FFtskhIoR9xxvOerlo82REMv4sHia61Em6udFGOWywRnwRwb5-GQOOaWibhpzp0gqEpiNzbn05xqRMol59zmMT4tQGErjgQcr97VU7w8YL_d1zaaRTA",
-          category: "tools",
-          badge: "GIS / WEB",
-          description: "Interactive regional engineering & digital applications hub mapped across Iraq's industrial and energy infrastructure."
-        },
-        {
-          id: "gas-flue-3d",
-          title: "3D Gas Flue System",
-          file: "pid_3d_flue_gas.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDWuVYvSDdydzWdZQidENVWfExekB967LV5iSPoDtg2JE0M4R4wPubCTtNVUiIHS_C1QtAYQtNdV35gFijGkzKU8OKTzLLeHDVddRAyPsqD0_PANvamGbPY9iuWR-LasO8q9katQC0q3Io9cmZqNOrDVxK63I2z9_RY71GGincIrTjaZraLUn6c-J-w-xZqssacpn6XrgmLkAcYL4ujCfoCZbqH_itfAZ3bR_0JORPyG5dDHDH_eY1Wn5Q",
-          category: "pid",
-          badge: "3D P&ID",
-          description: "3D flue gas desulfurization and exhaust treatment P&ID visualization with emissions and thermal flow tracking."
-        },
-        {
-          id: "nuclear-engineering",
-          title: "Nuclear Engineering",
-          file: "xiom_nuclear_suite_v4.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrATlB3g9Nl58MbcZdwrd-cHSzVHD0URDsGexb3kfo6-lIqFBxLfvcPqcnRZAVzsPx5lBR_Jm6stQcGPvdc4Z3lwLDovC-O2zvWDe8Pu54GsMFe0Utar-Zi8g7vf8cr31CwkYAbm_o2b18c5bpcSOy_h2EvxbPWlMqzazAscUoj3wWdHxfF-AH7IfqskJN1i7Qf9p9chbVusi1ItMCnKiI-fLt4E_GQNvnUWzl5CnZuJgYw6vEMe7UnwFmhVhhywMkQfBcg",
-          category: "tools",
-          badge: "NUCLEAR",
-          description: "AXIOM Nuclear Engineering Suite v4 featuring reactor thermal-hydraulics monitoring and radiation safety telemetry."
-        },
-        {
-          id: "robotics-digital-twin",
-          title: "Robotics Digital Twin",
-          file: "robotic-twin-dashboard.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCI-5_rIpr_XgSNUd1GghOlKBR3w5JkA3CYbSEQAuLxKPTZ0kCJJfsIXEbD2GtmdWK9nkm35TmR2CCBKlEGEdwkXujcy23tD0JzlRETbxEDJrH3Gk9F7fU0XIV-0xgBf_ZxKfBfHogUu14Y1gESAxih9dMMa1jU13mvpQfjMm7caUhKDJenn2DWnVRiwK_nOdbcZKo8ZpSzU4XQPjsFI_pS6ntaND4BWkfdz6HMUd82GyCMMIk-WtfiSWwKCgs",
-          category: "3d",
-          badge: "TWIN",
-          description: "Synchronized dual-arm robotics digital twin dashboard with cycle-time analytics and joint-angle telemetry."
-        },
-        {
-          id: "zubair-facility-3d",
-          title: "Zubair Facility 3D",
-          file: "zubair_3d_v3_complete.html",
-          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAHgTQ3JNEdCQoGp1hYQ1Bngk3hE-qP4JSrjmoS3QG4fJNKaz_HSyX9TKNI99IlgwNDeHUB23bbUhXydXUwHkJ0t6u3pnxWpZEYJZRP15zW8SVqGsP-clSHae691_CjElBYJFC0gkI8upqnnHia5Hcew5fOoX_DHWUCcuIBJ2jvXbEkJw3LdlMftmyuAtVBTGj7okOqjQP0sDYSuI6d2esChLzp41MOGdVZI7oU52D8FQ_H-ir63lKWNzzfLFmU",
-          category: "3d",
-          badge: "FACILITY",
-          description: "Complete 3D spatial digital twin of the Zubair oil & gas production facility, storage tanks, and pipeline network."
-        }
+        { id: "pid-simulator", title: "Process P&ID Simulator", file: "pid_3d_professional.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw", category: "pid", badge: "P&ID", description: "Interactive Process & Instrumentation Diagram simulator with live flow routing and 3D equipment telemetry." },
+        { id: "refinery-3d", title: "Refinery 3D Model", file: "oil_refinery_3d_interactive.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDEXbMAtTgv9Br2SaRY-i9hTul163N3W247_2sSkUoGixGU2kLKhRUq7ut1qAHr-rClIrAhUGQj524B533VZ90-LVJVUi_DWh_-I2EulccuuDXw355P2FEpQ4mHIwAdA5P42c5-lpNR2Q0DURcNThg138BJlVLJVIjl5Rfss0icR_1pytpbRFfHrmNp5Bf7fHjI2sAGE3AvmpAj_LiUyD69k1iZ2xA1Z9i4kKcbv5dTCibPMkBTLxZBtleU", category: "3d", badge: "3D TWIN", description: "Interactive 3D petrochemical refinery digital twin featuring distillation columns and tank farms." },
+        { id: "cad-cam-studio", title: "CAD/CAM Studio Pro", file: "CAD_CAM_Studio_Pro1_v31.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDilVHZSV0NXnq1d5uu7nJb0v59LKetzUpMvZt1xhmcI1VMwBBSPL0csLn5M2Nhu0BOORJWsr0tDPgB7Nmws71vB_qMbqP5doTiC2I-zd7KhnU-LyE49fL3CerE_ogfCEKWUAgVFTSKNGadpESke3GiibJa07X3GV-TPrA31beLa8kiuhZ731b2zl3mg8k5DhFQlXjRs7-4gfb4vIHsvv2-EHwTIAhuSdChTeq73hro82UHt0eS6g", category: "cad", badge: "CAD/CAM", description: "Browser-based CAD/CAM machining studio for toolpath simulation and CNC G-code workflow." },
+        { id: "robotics-control", title: "Robotics Control v2", file: "robot-factory-v2.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrA_4FtGKkcZCWISyfqpBTf3-12pb_rdSQf4H4czcL42DGYlUGStze0cE59j6EIINDYdpmmp7ziDmdUmn7doF9h4ZL9LxAaPQ4pLJlQCoB0iazWAIBUZuNS_GDBuyX6S0yDpxcsWHx8cdtnRUByrPWSBZwuZhfpgcHnn0fvrnc54nCQU3r32hbwNjGK8TR9kZzf7faz-F_EhtkMEH7LR2I3aoqUQIJwr4vhU6YVbNpmmwG7M__ZUQJ9Ds1APJscBmw", category: "3d", badge: "ROBOTICS", description: "Smart factory robotic arm kinematics and automated assembly cell control interface." },
+        { id: "structural-analysis", title: "Structural Analysis", file: "strucal.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCgOj-JBUUSoJCpNaw2IhFdExBjiaLWkc7ups8-slen7vFaEdPJHg0PXnQT1C61gCCtUOFx8K4aGhevZP9RRC_YAt5H3Rmfx73EBwXmR_71ysdv3Rn76TJ67uF5xvpHUS-7nXFy9J6gkq7VXwh4CSwek2V9HiE_ZLkmJkNs31uO5cSSKHNfO7vCcdMmUwifuvtGaJbF0l-lqJrQHw0honl3swfwXgd98jPe93bWoSdx_uxbh6w1smVVUnt-mhD6IddSyK4", category: "cad", badge: "FEA / CAD", description: "3D structural frame load analysis and steel truss stress visualization tool." },
+        { id: "axiom-engineering", title: "AXIOM Engineering Suite", file: "AXIOM Engineering Suite - Single File Application.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "tools", badge: "SUITE", description: "Single-file AXIOM Engineering Suite integrating multi-discipline calculators and diagnostics." },
+        { id: "process-control-3d", title: "CDU-04 Digital Twin", file: "cdu04-digital-twin.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBohqCvzwJ24bJWA-ZH2Z0m86a9Q4w1VbBUrVBd8dtIXV7FtvtBko8DmEkDBR8AYlt-EPlcgdN2EYAFS9DIBg_6X4EJ4nu4RgCL2ZyCiaV6el3Qo5J5ejYdtW2vyf7DK1jKfcX4cj61kvg_lS7Dmis91FkwGduNeV0sz7ZQBdVQ0Hr8by0i5yKwDR_Rb90hAAGozlbIKjx1OWHWsXdm_8sFyAGtDuyUZcrbp6q5fa-tPVR-I_IcIApyPe93I7CQQnQOew", category: "pid", badge: "CDU-04", description: "CDU-04 Crude Distillation Unit digital twin with interactive pressure/temperature control loops." },
+        { id: "iraq-applications", title: "Iraq Applications v3", file: "Iraq_Apps_Interactive_v3.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDum3HfrTeSwfqddfCb906ygbQe8atq62nkt4WPS7ySGeH_EeZhn9nkyj3iMXoSwziVzl2xG-WOfBj1YQOf2u3df_Jd1kLNiogLQRk95Xr8DcMpCFCeoUfq9F1MZjVdeDHFPw6FFtskhIoR9xxvOerlo82REMv4sHia61Em6udFGOWywRnwRwb5-GQOOaWibhpzp0gqEpiNzbn05xqRMol59zmMT4tQGErjgQcr97VU7w8YL_d1zaaRTA", category: "tools", badge: "GIS / WEB", description: "Interactive regional engineering & digital applications hub mapped across Iraq's infrastructure." },
+        { id: "gas-flue-3d", title: "3D Gas Flue System", file: "pid_3d_flue_gas.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDWuVYvSDdydzWdZQidENVWfExekB967LV5iSPoDtg2JE0M4R4wPubCTtNVUiIHS_C1QtAYQtNdV35gFijGkzKU8OKTzLLeHDVddRAyPsqD0_PANvamGbPY9iuWR-LasO8q9katQC0q3Io9cmZqNOrDVxK63I2z9_RY71GGincIrTjaZraLUn6c-J-w-xZqssacpn6XrgmLkAcYL4ujCfoCZbqH_itfAZ3bR_0JORPyG5dDHDH_eY1Wn5Q", category: "pid", badge: "3D P&ID", description: "3D flue gas desulfurization and exhaust treatment P&ID visualization." },
+        { id: "nuclear-engineering", title: "Nuclear Suite v4", file: "xiom_nuclear_suite_v4.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrATlB3g9Nl58MbcZdwrd-cHSzVHD0URDsGexb3kfo6-lIqFBxLfvcPqcnRZAVzsPx5lBR_Jm6stQcGPvdc4Z3lwLDovC-O2zvWDe8Pu54GsMFe0Utar-Zi8g7vf8cr31CwkYAbm_o2b18c5bpcSOy_h2EvxbPWlMqzazAscUoj3wWdHxfF-AH7IfqskJN1i7Qf9p9chbVusi1ItMCnKiI-fLt4E_GQNvnUWzl5CnZuJgYw6vEMe7UnwFmhVhhywMkQfBcg", category: "tools", badge: "NUCLEAR", description: "AXIOM Nuclear Engineering Suite v4 featuring reactor thermal-hydraulics monitoring." },
+        { id: "robotics-digital-twin", title: "Robotics Digital Twin", file: "robotic-twin-dashboard.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCI-5_rIpr_XgSNUd1GghOlKBR3w5JkA3CYbSEQAuLxKPTZ0kCJJfsIXEbD2GtmdWK9nkm35TmR2CCBKlEGEdwkXujcy23tD0JzlRETbxEDJrH3Gk9F7fU0XIV-0xgBf_ZxKfBfHogUu14Y1gESAxih9dMMa1jU13mvpQfjMm7caUhKDJenn2DWnVRiwK_nOdbcZKo8ZpSzU4XQPjsFI_pS6ntaND4BWkfdz6HMUd82GyCMMIk-WtfiSWwKCgs", category: "3d", badge: "TWIN", description: "Synchronized dual-arm robotics digital twin dashboard with cycle-time analytics." },
+        { id: "zubair-facility-3d", title: "Zubair Facility 3D", file: "zubair_3d_v3_complete.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDOezeIhhLkRjtdAC1OXa16-xCHNy2034bVCtblmAEp9peqBihgyzpUziS9gd38eE-S9Bct_qLDs4bSoEvtV4b1SHb_vN9oe3FY4nPUrS9wZv1JHmrgsqoskqYPBm-4FUNTkZGZzlDqeKmlnlIWWYoYGdvSZ-HOVLSB1WhCXcDJ9qzfV9jJAvuBjN-9nV_yrJzpSwEedhpwdH8ypIYtIHghhaXmglhCKf5akjXTZwTFDUIG2vY6PB5BLT3lq73s", category: "3d", badge: "FACILITY", description: "Complete 3D spatial digital twin of the Zubair oil & gas production facility." },
+        { id: "distillation-dashboard", title: "Distillation Dashboard", file: "distillation-dashboard.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBYUrj1oSxMAlX57fSjo_s3TaEqnaVuXbe8rsmoTTWixSQ4VLPiq4g9kKbcaQwyzq-vivN-RbM-D1ZMuYyUhriu-BzDAA8GxhdPIXXtOwzbsMRndnWewnxrBEhLpYxTnQBnyIMSwXUPtaVYvwUVKgKL-aBArXjavVEf2fwsgrco7tjNRQM8UoGUbDGfv1KHaNo1sjSJwKxAP48sDWDcCkIjd8ar383OySTIFwufwf1fwAQg7J8PvV-U-4dC", category: "pid", badge: "PROCESS", description: "Crude distillation tower temperature profile, reflux ratio, and tray telemetry dashboard." },
+        { id: "ccpp-3d-enhanced", title: "CCPP 3D Power Plant", file: "ccpp_3d_enhanced.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrC2x3shQO0i1SuC7CKCxvUCnNJtV5haeUgWzywTxlCxX3_x0w8RiMqZRGUXmvdDnKiq9DwUhwERDZEqk6XB_q5gytauWd7XmDzmFVpLquGEjdP08Em39DqWF2g9AHAnk_09D1093LQ80vKepqwdimpIuvRqO1MJ7D0hVNk3ar-oMMHCHy0BPUsk8eIeTEtXZ_ysnGjPaW7Palmzo0eaxmBZAp6sNhnfxHGOqm4BJvrz4HDJiZ7IGA5DmIk", category: "3d", badge: "POWER 3D", description: "Combined Cycle Power Plant 3D gas turbine and heat recovery steam generator digital twin." },
+        { id: "ccpp-infographic", title: "CCPP Infographic", file: "ccpp_infographic.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrC2x3shQO0i1SuC7CKCxvUCnNJtV5haeUgWzywTxlCxX3_x0w8RiMqZRGUXmvdDnKiq9DwUhwERDZEqk6XB_q5gytauWd7XmDzmFVpLquGEjdP08Em39DqWF2g9AHAnk_09D1093LQ80vKepqwdimpIuvRqO1MJ7D0hVNk3ar-oMMHCHy0BPUsk8eIeTEtXZ_ysnGjPaW7Palmzo0eaxmBZAp6sNhnfxHGOqm4BJvrz4HDJiZ7IGA5DmIk", category: "tools", badge: "ENERGY", description: "Interactive Combined Cycle Power Plant thermodynamic efficiency infographic." },
+        { id: "liftplan-autodesk", title: "LiftPlan Autodesk 3D", file: "liftplan_autodesk.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrC9od_-PAb9fNIsW5ZFa5GS2_DzxCPEbpPSPtGgjG4THbflpNX02rxGsJt9Q4kQBtBtBlqANQx_xSYaILGj5dnEDgtgpjXydebr-_KWmyZqsuUgw4vN5ds3bdLdKY5kkv8w5EGEDvgDyR_PipshD9w7Y6bvgiAQOIiGh395FbZodkoKko2T2lkO7WAk3H3AWK2IB8qEYumS8ubwIH5bSg5gdeBvnH4bdc8au1jWzfZs9VJjO3UrvV6gFkBt-Vis", category: "cad", badge: "RIGGING", description: "Heavy industrial crane rigging and 3D lift plan load-radius simulation." },
+        { id: "particle-vortex", title: "Particle Vortex Sim", file: "particle-vortex.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBSnoTM6xrKRJvffstHcfjuqnO7RPaT8g3k-l2Wd25KVXr19eJZcdZTRuGX-aeutzBwTt0tnn6-JUxZvWeR4u3S7ktLluG0BNat7H4t6PlHd0ooMRNhsMMGJePPMTtPnHWwWEQOgIce3RdZdGW7ITOsdyi2d-N5eflfsaLwY_FDHQehbYUhCurZT6LT4aKz2cw1n61ylxJiAe4lDJ0XbkbMeTJRCgdGLDJ-XGpNp_6npuemD4LuWuC4Q85PQGf3qA", category: "3d", badge: "PHYSICS", description: "Interactive 3D fluid particle vortex dynamics simulation." },
+        { id: "particle-vortex-1", title: "Particle Vortex Alt", file: "particle-vortex (1).html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBSnoTM6xrKRJvffstHcfjuqnO7RPaT8g3k-l2Wd25KVXr19eJZcdZTRuGX-aeutzBwTt0tnn6-JUxZvWeR4u3S7ktLluG0BNat7H4t6PlHd0ooMRNhsMMGJePPMTtPnHWwWEQOgIce3RdZdGW7ITOsdyi2d-N5eflfsaLwY_FDHQehbYUhCurZT6LT4aKz2cw1n61ylxJiAe4lDJ0XbkbMeTJRCgdGLDJ-XGpNp_6npuemD4LuWuC4Q85PQGf3qA", category: "3d", badge: "PHYSICS", description: "Alternate particle vortex field simulation build." },
+        { id: "smart-pos", title: "SmartPOS Terminal", file: "SmartPOS.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAwpGm_nwUG8nuRRNQfQF8Rdb4MMg9HwpUiZ1_ydDm6cPtR5m57Is9J_GRXNjU9tUkHqINlNmw80zMebNIa4DINiZUsHctnYgHsjM7_4DK8LDaZicvWF-5vPNJmbgO39RVQX9TfV3A4vYHTLqElMQj0dUVwNFkp4mLs6au2PCCvJ4Za7t8RzyIDyPqi5K7QzcrF8gmj8RFbsTuTvIPIEU716DxKtsnUpvLmr7IuGEvJs76ZGMKiWOx7Kw", category: "tools", badge: "RETAIL", description: "Dark-mode Point of Sale terminal with live order metrics and receipt workflow." },
+        { id: "triage-iq", title: "TriageIQ Enterprise", file: "TriageIQ_Enterprise.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBrXOAN0RlICg1KMOZjb0jQvNQ5LJfwk1V_AmwSjlHTQM6kg1QiCq384w8iCrTN3waGqi7RfJx-pNnQ5PSwIC-C_Edv9qaoWEWNH6ZTXVFpxxxHPtCOis3BBCN-mp7qkmGSK8zVcd0CInE0wa8qiCR2c6nCL-lMsnF5mMxWzQxdH6xTz43hNi4IMk7hZCtTSBwNvxPEwfHXJsd07Nw3Blz4e-pDwHWDeWANvZbKcyvENGr2OjmUptY6urpGvwrY", category: "tools", badge: "MEDICAL", description: "Clinical AI triage and enterprise patient prioritization system." },
+        { id: "vitalflow-ai", title: "VitalFlow AI", file: "vitalflow-ai-main.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBrXOAN0RlICg1KMOZjb0jQvNQ5LJfwk1V_AmwSjlHTQM6kg1QiCq384w8iCrTN3waGqi7RfJx-pNnQ5PSwIC-C_Edv9qaoWEWNH6ZTXVFpxxxHPtCOis3BBCN-mp7qkmGSK8zVcd0CInE0wa8qiCR2c6nCL-lMsnF5mMxWzQxdH6xTz43hNi4IMk7hZCtTSBwNvxPEwfHXJsd07Nw3Blz4e-pDwHWDeWANvZbKcyvENGr2OjmUptY6urpGvwrY", category: "tools", badge: "HEALTH AI", description: "Real-time patient vitals telemetry and AI clinical workflow monitor." },
+        { id: "heath-app", title: "Health Monitor App", file: "heath.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBrXOAN0RlICg1KMOZjb0jQvNQ5LJfwk1V_AmwSjlHTQM6kg1QiCq384w8iCrTN3waGqi7RfJx-pNnQ5PSwIC-C_Edv9qaoWEWNH6ZTXVFpxxxHPtCOis3BBCN-mp7qkmGSK8zVcd0CInE0wa8qiCR2c6nCL-lMsnF5mMxWzQxdH6xTz43hNi4IMk7hZCtTSBwNvxPEwfHXJsd07Nw3Blz4e-pDwHWDeWANvZbKcyvENGr2OjmUptY6urpGvwrY", category: "tools", badge: "HEALTH", description: "Interactive healthcare telemetry and diagnostics interface." },
+        { id: "basra-learn-hub", title: "Basra Learn Hub", file: "basra-learn-hub-main.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAG2qxRdSsoXZGnR-ftx9CDZGylI8YunBMHySOronLJZQ6XICm5hdpMFPsEhd100v-Q8G5MsC3lUNrKfdRehAMkHisJWiabgQA7M9UKCfL7nCcKxJcJPRdXLjYo49p7JpgvvQLTuqTnwDRXugJu3MzM3C3p5q3xrPnn5B72Jd7DcNEAvNJAQMj0VOXdmbaBrMbb1lpnSfIWjYWqSms0JQ09xqiw2P-iDhJ32eDTqVFO9mox6UfcUXiXMznu", category: "tools", badge: "EDU HUB", description: "Interactive engineering and technology learning hub for Basra." },
+        { id: "cad-main", title: "CAD Core Workspace", file: "CAD.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDilVHZSV0NXnq1d5uu7nJb0v59LKetzUpMvZt1xhmcI1VMwBBSPL0csLn5M2Nhu0BOORJWsr0tDPgB7Nmws71vB_qMbqP5doTiC2I-zd7KhnU-LyE49fL3CerE_ogfCEKWUAgVFTSKNGadpESke3GiibJa07X3GV-TPrA31beLa8kiuhZ731b2zl3mg8k5DhFQlXjRs7-4gfb4vIHsvv2-EHwTIAhuSdChTeq73hro82UHt0eS6g", category: "cad", badge: "CAD", description: "Full-featured browser CAD drafting and 3D geometry modeling workspace." },
+        { id: "cam-31", title: "CAM31 Toolpath Engine", file: "CAM31.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDilVHZSV0NXnq1d5uu7nJb0v59LKetzUpMvZt1xhmcI1VMwBBSPL0csLn5M2Nhu0BOORJWsr0tDPgB7Nmws71vB_qMbqP5doTiC2I-zd7KhnU-LyE49fL3CerE_ogfCEKWUAgVFTSKNGadpESke3GiibJa07X3GV-TPrA31beLa8kiuhZ731b2zl3mg8k5DhFQlXjRs7-4gfb4vIHsvv2-EHwTIAhuSdChTeq73hro82UHt0eS6g", category: "cad", badge: "CAM", description: "CNC milling toolpath generation and machining simulation module." },
+        { id: "studio-pro-v32", title: "Studio Pro v32", file: "Studio_Pro_v32.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "cad", badge: "STUDIO", description: "Interactive Studio Pro v32 engineering design and code workspace." },
+        { id: "3d-core", title: "3D Core Viewport", file: "3d.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAuVhbKHkpSi-3x-ZC8HCWbibcXcqb9jumZVL3dqJPMNKxRF1yrYs_MryOVd58yQG4EwcLGoC_pK86hOuiUqlrsTKz9Jf25_T-9T7KSy2cGgmjPpQSh_muuMChJzfhJGQBluSpgNzGM-ejzFPWXcdAksDjL7NXvXWBl3qRWFdO6Dwfw-ysYsm3PQ1CPp0N0euyyxaMPczc4Fl-k6tm2cfLGf4Fcr87BSNGzpcGJQzyDCIurkVRPVJczn8vV", category: "3d", badge: "3D WEB", description: "Core WebGL / Three.js 3D interactive engineering viewport." },
+        { id: "phy-sim", title: "Physics Engine Sim", file: "phy.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAuVhbKHkpSi-3x-ZC8HCWbibcXcqb9jumZVL3dqJPMNKxRF1yrYs_MryOVd58yQG4EwcLGoC_pK86hOuiUqlrsTKz9Jf25_T-9T7KSy2cGgmjPpQSh_muuMChJzfhJGQBluSpgNzGM-ejzFPWXcdAksDjL7NXvXWBl3qRWFdO6Dwfw-ysYsm3PQ1CPp0N0euyyxaMPczc4Fl-k6tm2cfLGf4Fcr87BSNGzpcGJQzyDCIurkVRPVJczn8vV", category: "3d", badge: "PHYSICS", description: "Interactive physics mechanics and trajectory simulation." },
+        { id: "vrt-sim", title: "VR Twin Viewport", file: "vrt.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAuVhbKHkpSi-3x-ZC8HCWbibcXcqb9jumZVL3dqJPMNKxRF1yrYs_MryOVd58yQG4EwcLGoC_pK86hOuiUqlrsTKz9Jf25_T-9T7KSy2cGgmjPpQSh_muuMChJzfhJGQBluSpgNzGM-ejzFPWXcdAksDjL7NXvXWBl3qRWFdO6Dwfw-ysYsm3PQ1CPp0N0euyyxaMPczc4Fl-k6tm2cfLGf4Fcr87BSNGzpcGJQzyDCIurkVRPVJczn8vV", category: "3d", badge: "VR / 3D", description: "Virtual reality spatial viewport for 3D industrial inspection." },
+        { id: "refinery-3d-alt", title: "Refinery 3D Base", file: "refinery3d.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDEXbMAtTgv9Br2SaRY-i9hTul163N3W247_2sSkUoGixGU2kLKhRUq7ut1qAHr-rClIrAhUGQj524B533VZ90-LVJVUi_DWh_-I2EulccuuDXw355P2FEpQ4mHIwAdA5P42c5-lpNR2Q0DURcNThg138BJlVLJVIjl5Rfss0icR_1pytpbRFfHrmNp5Bf7fHjI2sAGE3AvmpAj_LiUyD69k1iZ2xA1Z9i4kKcbv5dTCibPMkBTLxZBtleU", category: "3d", badge: "3D TWIN", description: "3D refinery unit layout and process equipment model." },
+        { id: "zubair-hac-3d", title: "Zubair HAC 3D", file: "zubair_hac_3d.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDOezeIhhLkRjtdAC1OXa16-xCHNy2034bVCtblmAEp9peqBihgyzpUziS9gd38eE-S9Bct_qLDs4bSoEvtV4b1SHb_vN9oe3FY4nPUrS9wZv1JHmrgsqoskqYPBm-4FUNTkZGZzlDqeKmlnlIWWYoYGdvSZ-HOVLSB1WhCXcDJ9qzfV9jJAvuBjN-9nV_yrJzpSwEedhpwdH8ypIYtIHghhaXmglhCKf5akjXTZwTFDUIG2vY6PB5BLT3lq73s", category: "3d", badge: "FACILITY", description: "Zubair HAC 3D industrial facility visualization." },
+        { id: "pid-3d-base", title: "P&ID 3D Base", file: "pid_3d.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw", category: "pid", badge: "P&ID", description: "3D piping and instrumentation diagram interactive model." },
+        { id: "pid-diagram", title: "P&ID Diagram Viewer", file: "pid_diagram.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw", category: "pid", badge: "P&ID", description: "2D/3D P&ID schematic diagram and valve symbol viewer." },
+        { id: "axiom-pid-3d", title: "AXIOM P&ID 3D", file: "axiom-pid-3d.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "pid", badge: "AXIOM", description: "AXIOM 3D Process & Instrumentation engineering module." },
+        { id: "axiom-site-1", title: "AXIOM Engineering Site", file: "axiom-engineering-site.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "tools", badge: "AXIOM", description: "AXIOM Engineering platform landing and module directory." },
+        { id: "axiom-suite-2", title: "AXIOM Suite Web", file: "axiom-engineering-suite.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "tools", badge: "AXIOM", description: "AXIOM Engineering Suite multi-tool web application." },
+        { id: "axiom-eng-3", title: "AXIOM Engineering Core", file: "axiom-engineering.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "tools", badge: "AXIOM", description: "Core AXIOM engineering portal interface." },
+        { id: "axiom-site-4", title: "AXIOM Site Underscore", file: "axiom_engineering_site.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G", category: "tools", badge: "AXIOM", description: "AXIOM engineering showcase and technical hub." },
+        { id: "nuclear-base", title: "XIOM Nuclear Suite", file: "xiom_nuclear_suite.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrATlB3g9Nl58MbcZdwrd-cHSzVHD0URDsGexb3kfo6-lIqFBxLfvcPqcnRZAVzsPx5lBR_Jm6stQcGPvdc4Z3lwLDovC-O2zvWDe8Pu54GsMFe0Utar-Zi8g7vf8cr31CwkYAbm_o2b18c5bpcSOy_h2EvxbPWlMqzazAscUoj3wWdHxfF-AH7IfqskJN1i7Qf9p9chbVusi1ItMCnKiI-fLt4E_GQNvnUWzl5CnZuJgYw6vEMe7UnwFmhVhhywMkQfBcg", category: "tools", badge: "NUCLEAR", description: "Nuclear reactor systems and safety simulation suite." },
+        { id: "nuclear-v1", title: "XIOM Nuclear Suite 1", file: "xiom_nuclear_suite1.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrATlB3g9Nl58MbcZdwrd-cHSzVHD0URDsGexb3kfo6-lIqFBxLfvcPqcnRZAVzsPx5lBR_Jm6stQcGPvdc4Z3lwLDovC-O2zvWDe8Pu54GsMFe0Utar-Zi8g7vf8cr31CwkYAbm_o2b18c5bpcSOy_h2EvxbPWlMqzazAscUoj3wWdHxfF-AH7IfqskJN1i7Qf9p9chbVusi1ItMCnKiI-fLt4E_GQNvnUWzl5CnZuJgYw6vEMe7UnwFmhVhhywMkQfBcg", category: "tools", badge: "NUCLEAR", description: "Nuclear thermal-hydraulics simulation iteration." },
+        { id: "robot-factory-1", title: "Robot Factory Base", file: "robot-factory.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrA_4FtGKkcZCWISyfqpBTf3-12pb_rdSQf4H4czcL42DGYlUGStze0cE59j6EIINDYdpmmp7ziDmdUmn7doF9h4ZL9LxAaPQ4pLJlQCoB0iazWAIBUZuNS_GDBuyX6S0yDpxcsWHx8cdtnRUByrPWSBZwuZhfpgcHnn0fvrnc54nCQU3r32hbwNjGK8TR9kZzf7faz-F_EhtkMEH7LR2I3aoqUQIJwr4vhU6YVbNpmmwG7M__ZUQJ9Ds1APJscBmw", category: "3d", badge: "ROBOTICS", description: "Automated robotics factory cell simulation." },
+        { id: "vibe-robotics", title: "Vibe Coding Robotics", file: "vibe-coding-robotics.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCI-5_rIpr_XgSNUd1GghOlKBR3w5JkA3CYbSEQAuLxKPTZ0kCJJfsIXEbD2GtmdWK9nkm35TmR2CCBKlEGEdwkXujcy23tD0JzlRETbxEDJrH3Gk9F7fU0XIV-0xgBf_ZxKfBfHogUu14Y1gESAxih9dMMa1jU13mvpQfjMm7caUhKDJenn2DWnVRiwK_nOdbcZKo8ZpSzU4XQPjsFI_pS6ntaND4BWkfdz6HMUd82GyCMMIk-WtfiSWwKCgs", category: "3d", badge: "ROBOTICS", description: "Interactive robotics programming and twin control playground." },
+        { id: "enterprise-html", title: "Enterprise Portal", file: "Enterprise.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "ENTERPRISE", description: "Enterprise operations and engineering management portal." },
+        { id: "iq-enterprise", title: "IQ Enterprise Hub", file: "IQ Enterprise.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "ENTERPRISE", description: "IQ Enterprise analytics and workflow dashboard." },
+        { id: "index-upper", title: "INDEX Portal", file: "INDEX.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "INDEX", description: "Main repository index and project launcher." },
+        { id: "index-lower", title: "index.html Root", file: "index.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "INDEX", description: "Root interactive portfolio index page." },
+        { id: "home-html", title: "Home Portal", file: "home.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrBvwgB4SIxlnVPUpjh39ZTNp7GVQhKZbfiXXF32vFNjLSy7xj2smiR6lNOdV4oqg80zhUDkKMm9ACovAxvaEaY99AG6jFO--Q6EsBvf8yIvlegtskHg-FHoWNLV36he2o8LJjf7I8xZp-9PNHXry8cMPfA5aM7iZnpcuj4I01i0MaTATmWHIyhMdz1SXKVCZiZ5u1pWk7W6bH13Ha2kQ1zENcglm6YtgO7zCPOT5MoT4iLCW3B5VFMP_3hVMgKdYLHA", category: "tools", badge: "HOME", description: "Engineering portal home entry view." },
+        { id: "qwen-fixed-v2", title: "Qwen Fixed v2", file: "Qwen_fixed_v2.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive engineering studio build v2." },
+        { id: "qwen-0321", title: "Qwen Build 0321", file: "Qwen_html_20260321_m0jbnha8s.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive web engineering prototype (March 2026)." },
+        { id: "qwen-0410-a", title: "Qwen Build 0410-A", file: "Qwen_html_20260410_azvswqv8v.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive web engineering prototype (April 2026 A)." },
+        { id: "qwen-0410-b", title: "Qwen Build 0410-B", file: "Qwen_html_20260410_hgexs6tc7.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "STUDIO", description: "Interactive web engineering prototype (April 2026 B)." },
+        { id: "blackbox-code", title: "Blackbox Output App", file: "blackbox-output-code.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "WEB APP", description: "Single-file interactive web application." },
+        { id: "checken-app", title: "Checken System", file: "checken.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAwpGm_nwUG8nuRRNQfQF8Rdb4MMg9HwpUiZ1_ydDm6cPtR5m57Is9J_GRXNjU9tUkHqINlNmw80zMebNIa4DINiZUsHctnYgHsjM7_4DK8LDaZicvWF-5vPNJmbgO39RVQX9TfV3A4vYHTLqElMQj0dUVwNFkp4mLs6au2PCCvJ4Za7t8RzyIDyPqi5K7QzcrF8gmj8RFbsTuTvIPIEU716DxKtsnUpvLmr7IuGEvJs76ZGMKiWOx7Kw", category: "tools", badge: "POS / APP", description: "Interactive operations and order tracking web app." },
+        { id: "dex-app", title: "DEX Workspace", file: "dex.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "WEB APP", description: "Interactive engineering & data explorer module." },
+        { id: "lkj-app", title: "LKJ Prototype", file: "lkj.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "PROTOTYPE", description: "Experimental interactive HTML prototype." },
+        { id: "oytr-app", title: "OYTR Prototype", file: "oytr.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "PROTOTYPE", description: "Experimental interactive HTML module." },
+        { id: "ytg-app", title: "YTG Prototype", file: "ytg.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "PROTOTYPE", description: "Experimental interactive HTML interface." },
+        { id: "new-t1ext", title: "New T1ext Document", file: "New T1ext Document.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Single-file HTML engineering draft." },
+        { id: "new-text-1doc", title: "New Text 1Document", file: "New Text 1Document.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Single-file HTML prototype draft." },
+        { id: "new-text-docu1", title: "New Text Docu1ment", file: "New Text Docu1ment.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Single-file HTML prototype draft." },
+        { id: "new-text-doc", title: "New Text Document", file: "New Text Document.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "72.5 KB interactive HTML engineering application." },
+        { id: "new-text-doc1", title: "New Text Document1", file: "New Text Document1.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "53.0 KB interactive HTML engineering application." },
+        { id: "ne1w-1", title: "ne1w 1 Module", file: "ne1w 1.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Interactive HTML module draft." },
+        { id: "new-1", title: "new 1 Module", file: "new 1.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Interactive HTML module build 1." },
+        { id: "new-2", title: "new 2 Module", file: "new 2.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Interactive HTML module build 2." },
+        { id: "new-3", title: "new 3 Module", file: "new 3.html", thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDQM58yAhi4f8V6XhdYZUUv44bsOPRe06S-Jg-Wi43vDlGFtMDNHUfN2FsdeMgpvw9vKIOnNIRAwtae3RejtJXEiOEHRwV4OB2f0WjdzEAOdDDYP75cjg0CCW9vPUzFQHqS3KfV0DBGZfKu2ayCs4gAdiZqPpoTuwVALZ4NKGdAjRXsNJVCuAqVECmAFkDkvqBCrmbgV5ZpJvrCh_eV85KklnyGZ9njwk9kIxqBmSgIqgv9VRDxfPvOnvfN", category: "tools", badge: "DRAFT", description: "Interactive HTML module build 3." }
       ];
 
       let activeFilter = "all";
@@ -774,7 +747,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <header class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm bg-dark-surface-container-low mt-auto border-t border-dark-outline-variant">
               <button type="button" data-open-modal="${p.id}" class="text-start flex-1 hover:text-dark-primary transition-colors duration-state-change">
-                <h3 data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">${p.title}</h3>
+                <h3 data-design-text-token="label-lg" class="text-label-lg text-dark-on-surface">${p.title}</h3>
               </button>
               <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.file} on GitHub" class="inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">
                 <span class="material-symbols-outlined text-title-md">open_in_new</span>
