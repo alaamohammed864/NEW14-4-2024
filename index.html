@@ -1,1067 +1,933 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusFiles | alaamohammed864</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --brand-primary: #6366f1;
-            --brand-primary-dark: #4f46e5;
-            --brand-secondary: #8b5cf6;
-            --brand-accent: #06b6d4;
-            --bg-primary: #0f0f11;
-            --bg-secondary: #18181b;
-            --bg-tertiary: #27272a;
-            --bg-card: #1e1e22;
-            --text-primary: #fafafa;
-            --text-secondary: #a1a1aa;
-            --text-muted: #71717a;
-            --success: #22c55e;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --border-color: #3f3f46;
-            --border-radius: 16px;
-            --border-radius-sm: 10px;
-            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-            --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
-            --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
-            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            --space-xs: 0.5rem;
-            --space-sm: 1rem;
-            --space-md: 1.5rem;
-            --space-lg: 2rem;
-            --space-xl: 3rem;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.6;
-            min-height: 100vh;
-            background-image: 
-                radial-gradient(ellipse at top, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
-                radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.08) 0%, transparent 50%);
-        }
-
-        .app-header {
-            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-tertiary));
-            border-bottom: 1px solid var(--border-color);
-            padding: var(--space-sm) var(--space-lg);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            backdrop-filter: blur(20px);
-        }
-
-        .header-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-md);
-            flex-wrap: wrap;
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            text-decoration: none;
-        }
-
-        .brand-logo {
-            width: 44px;
-            height: 44px;
-            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.4);
-        }
-
-        .brand-name {
-            font-size: 1.5rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, var(--text-primary), var(--brand-accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .brand-tagline {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-        }
-
-        .search-wrapper {
-            flex: 1;
-            max-width: 500px;
-            min-width: 200px;
-            position: relative;
-        }
-
-        .search-input {
-            width: 100%;
-            padding: 12px 20px 12px 48px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            color: var(--text-primary);
-            font-size: 0.95rem;
-            transition: var(--transition);
-        }
-
-        .search-input:focus {
-            outline: none;
-            border-color: var(--brand-primary);
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-        }
-
-        .search-icon {
-            position: absolute;
-            left: 18px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: var(--space-sm);
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 10px;
-            font-weight: 500;
-            font-size: 0.9rem;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            white-space: nowrap;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--brand-primary), var(--brand-primary-dark));
-            color: white;
-            box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-        }
-
-        .btn-outline:hover {
-            background: var(--bg-tertiary);
-            color: var(--text-primary);
-        }
-
-        .user-avatar {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, var(--brand-secondary), var(--brand-accent));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .user-avatar:hover { transform: scale(1.05); }
-
-        .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: var(--space-lg);
-            display: grid;
-            grid-template-columns: 240px 1fr;
-            gap: var(--space-lg);
-        }
-
-        .sidebar {
-            background: var(--bg-secondary);
-            border-radius: var(--border-radius);
-            padding: var(--space-md);
-            height: fit-content;
-            position: sticky;
-            top: 100px;
-            border: 1px solid var(--border-color);
-        }
-
-        .sidebar-title {
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-            margin-bottom: var(--space-sm);
-            padding: 0 var(--space-xs);
-        }
-
-        .nav-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-
-        .nav-item {
-            padding: 12px 16px;
-            border-radius: 10px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 500;
-            transition: var(--transition);
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        .nav-item:hover, .nav-item.active {
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
-            color: var(--text-primary);
-        }
-
-        .nav-item.active { border-left: 3px solid var(--brand-primary); }
-        .nav-item i { width: 20px; text-align: center; font-size: 1.1rem; }
-
-        .storage-info {
-            margin-top: var(--space-lg);
-            padding: var(--space-sm);
-            background: var(--bg-tertiary);
-            border-radius: 12px;
-        }
-
-        .storage-bar {
-            height: 6px;
-            background: var(--bg-primary);
-            border-radius: 3px;
-            margin: 10px 0;
-            overflow: hidden;
-        }
-
-        .storage-progress {
-            height: 100%;
-            width: 72%;
-            background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
-            border-radius: 3px;
-            transition: width 0.5s ease;
-        }
-
-        .storage-text {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .main-content {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
-
-        .content-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: var(--space-sm);
-        }
-
-        .page-title { font-size: 1.8rem; font-weight: 700; }
-        .page-subtitle { color: var(--text-muted); font-size: 1rem; }
-
-        .filter-chips {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            overflow-x: auto;
-            padding-bottom: 4px;
-        }
-
-        .chip {
-            padding: 8px 16px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: var(--transition);
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        .chip:hover, .chip.active {
-            background: var(--brand-primary);
-            border-color: var(--brand-primary);
-            color: white;
-        }
-
-        .chip .count {
-            background: var(--bg-tertiary);
-            padding: 2px 8px;
-            border-radius: 10px;
-            font-size: 0.8rem;
-        }
-
-        .chip.active .count { background: rgba(255,255,255,0.2); }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-            gap: var(--space-md);
-        }
-
-        .stat-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius-sm);
-            padding: var(--space-md);
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-        }
-
-        .stat-card:hover {
-            border-color: var(--brand-primary);
-            transform: translateY(-2px);
-        }
-
-        .stat-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: var(--space-sm);
-            font-size: 1.2rem;
-        }
-
-        .stat-icon.html { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .stat-icon.js { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .stat-icon.css { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .stat-icon.other { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .stat-icon.total { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-
-        .stat-value { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
-        .stat-label { color: var(--text-muted); font-size: 0.9rem; }
-
-        .file-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: var(--space-md);
-        }
-
-        .file-card {
-            background: var(--bg-card);
-            border-radius: var(--border-radius-sm);
-            padding: var(--space-md);
-            border: 1px solid var(--border-color);
-            transition: var(--transition);
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .file-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--brand-primary), var(--brand-accent));
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .file-card:hover {
-            transform: translateY(-4px);
-            box-shadow: var(--shadow-lg);
-            border-color: var(--brand-primary);
-        }
-
-        .file-card:hover::before { opacity: 1; }
-
-        .file-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: var(--space-sm);
-        }
-
-        .file-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-        }
-
-        .file-icon.html { background: rgba(236, 72, 153, 0.12); color: #ec4899; }
-        .file-icon.js { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
-        .file-icon.css { background: rgba(59, 130, 246, 0.12); color: #3b82f6; }
-        .file-icon.jsx { background: rgba(96, 165, 250, 0.12); color: #60a5fa; }
-        .file-icon.tsx { background: rgba(56, 189, 248, 0.12); color: #38bdf8; }
-        .file-icon.image { background: rgba(16, 185, 129, 0.12); color: #10b981; }
-        .file-icon.doc { background: rgba(139, 92, 246, 0.12); color: #8b5cf6; }
-        .file-icon.other { background: rgba(100, 116, 139, 0.12); color: #64748b; }
-
-        .file-actions { display: flex; gap: 4px; }
-
-        .file-action-btn {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
-            background: var(--bg-secondary);
-            border: none;
-            color: var(--text-secondary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            font-size: 0.85rem;
-        }
-
-        .file-action-btn:hover {
-            background: var(--brand-primary);
-            color: white;
-        }
-
-        .file-name {
-            font-weight: 600;
-            font-size: 0.95rem;
-            margin-bottom: 6px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            direction: ltr;
-            text-align: left;
-        }
-
-        .file-path {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            direction: ltr;
-            text-align: left;
-        }
-
-        .file-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: var(--text-muted);
-            font-size: 0.8rem;
-        }
-
-        .file-badge {
-            padding: 3px 10px;
-            border-radius: 6px;
-            font-weight: 500;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-        }
-
-        .badge-html { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
-        .badge-js { background: rgba(245, 158, 11, 0.15); color: #f59e0b; }
-        .badge-css { background: rgba(59, 130, 246, 0.15); color: #3b82f6; }
-        .badge-jsx { background: rgba(96, 165, 250, 0.15); color: #60a5fa; }
-        .badge-tsx { background: rgba(56, 189, 248, 0.15); color: #38bdf8; }
-        .badge-img { background: rgba(16, 185, 129, 0.15); color: #10b981; }
-        .badge-doc { background: rgba(139, 92, 246, 0.15); color: #8b5cf6; }
-
-        .empty-state {
-            text-align: center;
-            padding: var(--space-xl) var(--space-lg);
-            color: var(--text-muted);
-            display: none;
-        }
-
-        .empty-state.show { display: block; }
-        .empty-icon { font-size: 4rem; margin-bottom: var(--space-md); opacity: 0.5; }
-
-        .app-footer {
-            text-align: center;
-            padding: var(--space-lg);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border-color);
-            margin-top: var(--space-lg);
-        }
-
-        .footer-brand {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-bottom: var(--space-xs);
-        }
-
-        .footer-brand i { color: var(--brand-primary); }
-
-        .toast {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-left: 4px solid var(--success);
-            padding: 14px 20px;
-            border-radius: 12px;
-            box-shadow: var(--shadow-lg);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            z-index: 1000;
-            transform: translateX(400px);
-            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            max-width: 350px;
-        }
-
-        .toast.show { transform: translateX(0); }
-        .toast i { font-size: 1.2rem; color: var(--success); }
-
-        @media (max-width: 1024px) {
-            .app-container { grid-template-columns: 1fr; padding: var(--space-md); }
-            .sidebar {
-                position: static;
-                display: flex;
-                overflow-x: auto;
-                padding: var(--space-sm);
-                gap: var(--space-sm);
-            }
-            .nav-list { flex-direction: row; flex-wrap: nowrap; }
-            .nav-item { padding: 10px 14px; font-size: 0.9rem; white-space: nowrap; }
-            .storage-info { display: none; }
-        }
-
-        @media (max-width: 640px) {
-            .header-content { flex-wrap: wrap; }
-            .search-wrapper { order: 3; max-width: 100%; margin-top: var(--space-sm); }
-            .content-header { flex-direction: column; align-items: flex-start; }
-            .file-grid { grid-template-columns: 1fr; }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .file-card { animation: fadeIn 0.3s ease forwards; }
-        .file-card:nth-child(1) { animation-delay: 0.02s; }
-        .file-card:nth-child(2) { animation-delay: 0.04s; }
-        .file-card:nth-child(3) { animation-delay: 0.06s; }
-        .file-card:nth-child(4) { animation-delay: 0.08s; }
-        .file-card:nth-child(5) { animation-delay: 0.1s; }
-        .file-card:nth-child(n+6) { animation-delay: 0.12s; }
-
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-        ::-webkit-scrollbar-thumb {
-            background: var(--bg-tertiary);
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover { background: var(--border-color); }
-    </style>
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alaa Mohammed — Engineering the Digital Frontier</title>
+  <link rel="icon" type="image/jpeg" href="../../images/site_icon.jpg">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ea12d2bda7247429===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cyan-brand': '#00A8E8',
+        'amber-brand': '#F59E0B',
+        'light-primary': '#00658D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#00A8E8',
+        'light-on-primary-container': '#003952',
+        'light-secondary': '#855300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA619',
+        'light-on-secondary-container': '#684000',
+        'light-tertiary': '#00668A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#04A9E3',
+        'light-on-tertiary-container': '#003950',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FF',
+        'light-on-background': '#111C2E',
+        'light-surface': '#F9F9FF',
+        'light-surface-dim': '#D0DAF3',
+        'light-surface-bright': '#F9F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F3FF',
+        'light-surface-container': '#E8EEFF',
+        'light-surface-container-high': '#DFE8FF',
+        'light-surface-container-highest': '#D8E3FC',
+        'light-on-surface': '#111C2E',
+        'light-surface-variant': '#D9E4ED',
+        'light-on-surface-variant': '#3E4850',
+        'light-outline': '#6E7881',
+        'light-outline-variant': '#BDC8D1',
+        'light-inverse-surface': '#263144',
+        'light-inverse-on-surface': '#ECF0FF',
+        'light-inverse-primary': '#83CFFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'light-success': '#006E2F',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#6BFF8F',
+        'light-on-success-container': '#002109',
+        'dark-primary': '#83CFFF',
+        'dark-on-primary': '#00344B',
+        'dark-primary-container': '#00A8E8',
+        'dark-on-primary-container': '#003952',
+        'dark-secondary': '#FFB95F',
+        'dark-on-secondary': '#472A00',
+        'dark-secondary-container': '#EE9800',
+        'dark-on-secondary-container': '#5B3800',
+        'dark-tertiary': '#7BD0FF',
+        'dark-on-tertiary': '#00354A',
+        'dark-tertiary-container': '#04A9E3',
+        'dark-on-tertiary-container': '#003950',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#081325',
+        'dark-on-background': '#D8E3FC',
+        'dark-surface': '#081325',
+        'dark-surface-dim': '#081325',
+        'dark-surface-bright': '#2F394D',
+        'dark-surface-container-lowest': '#040E20',
+        'dark-surface-container-low': '#111C2E',
+        'dark-surface-container': '#152032',
+        'dark-surface-container-high': '#202A3D',
+        'dark-surface-container-highest': '#2B3548',
+        'dark-on-surface': '#D8E3FC',
+        'dark-surface-variant': '#3E4850',
+        'dark-on-surface-variant': '#BDC8D1',
+        'dark-outline': '#87929B',
+        'dark-outline-variant': '#3E4850',
+        'dark-inverse-surface': '#D8E3FC',
+        'dark-inverse-on-surface': '#263144',
+        'dark-inverse-primary': '#00658D',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+        'dark-success': '#4AE176',
+        'dark-on-success': '#003915',
+        'dark-success-container': '#005321',
+        'dark-on-success-container': '#6BFF8F',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Ubuntu"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Ubuntu:wght@400;500;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
 </head>
-<body>
-    <!-- Header -->
-    <header class="app-header">
-        <div class="header-content">
-            <a href="#" class="brand">
-                <div class="brand-logo">NF</div>
-                <div>
-                    <div class="brand-name">NexusFiles</div>
-                    <div class="brand-tagline">by alaamohammed864</div>
-                </div>
-            </a>
-            
-            <div class="search-wrapper">
-                <i class="fas fa-search search-icon"></i>
-                <input type="text" class="search-input" id="searchInput" placeholder="Search files..." onkeyup="filterFiles()">
-            </div>
-            
-            <div class="header-actions">
-                <button class="btn btn-outline" onclick="refreshPage()"><i class="fas fa-sync"></i> Refresh</button>
-                <button class="btn btn-primary" onclick="openRepo()"><i class="fab fa-github"></i> View Repo</button>
-                <div class="user-avatar" title="Alaa Mohammed" onclick="showAbout()">AM</div>
-            </div>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-primary selection:text-dark-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Global Header -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-lowest border-b border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <!-- Brand Mark & Identity -->
+        <a href="#top" class="flex items-center gap-gutter-md group">
+          <div class="w-10 h-10 rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant flex items-center justify-center overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0YdZ3S1MDCO1_WEXb7a1Mpsq4-E9aQRxE5PKGIKAidz0Kknxpn2CPo3sUnTHSHLAVpDZ6ppH7JpHrBDy8jknlvBKnX76Wq-Yo6_0sppBsiRhb5rNqxAdz_cQdtaUq-XpKRy2Hd4jmxqL9TxJxxIG5zULwzzgorRJrH9W8tS-zbfww-1a_jW_w_YTWygH6V8dwu4f4g6wIg_aR-a6Ck25nJMavwLTCEwatbcumGFQNe-IJ" alt="AA Monogram" class="w-full h-full object-cover" data-stitch-original-src="3d8901574413e703===../../images/site_icon.jpg">
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface tracking-tight leading-none">ALAA MOHAMMED</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant" data-i18n="roleSubtitle">Materials Engineer | Full-Stack Developer</span>
+          </div>
+        </a>
+
+        <!-- Center Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-gutter-sm">
+          <button type="button" data-nav="home" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-primary border-b-2 border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navHome">Home</span>
+          </button>
+          <button type="button" data-nav="projects" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">deployed_code</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navProjects">Projects</span>
+          </button>
+          <button type="button" data-nav="about" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navAbout">About</span>
+          </button>
+          <button type="button" data-nav="skills" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navSkills">Skills</span>
+          </button>
+          <button type="button" data-nav="contact" class="nav-top-btn flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT text-dark-on-surface-variant hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">mail</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n="navContact">Contact</span>
+          </button>
+        </nav>
+
+        <!-- Right Global Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="langToggleBtn" type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">language</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">AR | EN</span>
+          </button>
+
+          <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant">
+            <span class="w-2 h-2 rounded-full bg-dark-success"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface" data-i18n="statusAvailable">Available</span>
+          </div>
+
+          <a href="https://github.com/alaamohammed864/NEW14-4-2024" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">GitHub</span>
+          </a>
+
+          <button id="liveProjectsBtn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-primary-container text-dark-on-primary-container font-medium hover:bg-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg font-medium" data-i18n="liveProjects">Live Projects</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+          </button>
         </div>
+      </div>
     </header>
 
-    <!-- Main Container -->
-    <div class="app-container">
-        <!-- Sidebar -->
-        <aside class="sidebar">
-            <div class="sidebar-title">Categories</div>
-            <ul class="nav-list">
-                <li class="nav-item active" data-filter="all" onclick="filterCategory('all', this)">
-                    <i class="fas fa-th-large"></i> All Files
-                </li>
-                <li class="nav-item" data-filter="html" onclick="filterCategory('html', this)">
-                    <i class="fas fa-file-code"></i> HTML Files
-                </li>
-                <li class="nav-item" data-filter="js" onclick="filterCategory('js', this)">
-                    <i class="fab fa-js"></i> JavaScript
-                </li>
-                <li class="nav-item" data-filter="css" onclick="filterCategory('css', this)">
-                    <i class="fab fa-css3-alt"></i> Stylesheets
-                </li>
-                <li class="nav-item" data-filter="other" onclick="filterCategory('other', this)">
-                    <i class="fas fa-folder"></i> Other Files
-                </li>
-            </ul>
-            
-            <div class="storage-info">
-                <div class="sidebar-title">Storage Used</div>
-                <div class="storage-bar"><div class="storage-progress"></div></div>
-                <div class="storage-text">
-                    <span>8.2 GB used</span>
-                    <span>15 GB total</span>
-                </div>
+    <!-- Main 3-Column Command Center Workspace -->
+    <div id="top" class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+
+      <!-- Left Navigation Rail -->
+      <aside class="lg:col-span-2 bg-dark-surface-container-lowest border-b lg:border-b-0 lg:border-e border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-xl lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-side-filter="all" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT bg-dark-primary-container text-dark-on-primary-container text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">Home</span>
+              <span data-design-text-token="body-sm" class="text-body-sm leading-tight">الرئيسية</span>
             </div>
-        </aside>
+          </button>
 
-        <!-- Main Content -->
-        <main class="main-content">
-            <div class="content-header">
-                <div>
-                    <h1 class="page-title">Project Files</h1>
-                    <p class="page-subtitle">Axiom Engineering Suite • <span id="totalFiles">102</span> files</p>
-                </div>
-                <div class="filter-chips">
-                    <div class="chip active" data-filter="all" onclick="filterCategory('all', this)">
-                        All <span class="count" id="count-all">102</span>
-                    </div>
-                    <div class="chip" data-filter="html" onclick="filterCategory('html', this)">
-                        <i class="fas fa-file-code"></i> HTML <span class="count" id="count-html">56</span>
-                    </div>
-                    <div class="chip" data-filter="js" onclick="filterCategory('js', this)">
-                        <i class="fab fa-js"></i> JS <span class="count" id="count-js">23</span>
-                    </div>
-                    <div class="chip" data-filter="css" onclick="filterCategory('css', this)">
-                        <i class="fab fa-css3-alt"></i> CSS <span class="count" id="count-css">7</span>
-                    </div>
-                    <div class="chip" data-filter="other" onclick="filterCategory('other', this)">
-                        <i class="fas fa-folder"></i> Other <span class="count" id="count-other">16</span>
-                    </div>
-                </div>
+          <button type="button" data-side-filter="all" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">folder_open</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">Projects</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">المشاريع</span>
             </div>
+          </button>
 
-            <!-- Stats -->
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon total"><i class="fas fa-folder-open"></i></div>
-                    <div class="stat-value" id="stat-total">102</div>
-                    <div class="stat-label">Total Files</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon html"><i class="fas fa-file-code"></i></div>
-                    <div class="stat-value" id="stat-html">56</div>
-                    <div class="stat-label">HTML Files</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon js"><i class="fab fa-js"></i></div>
-                    <div class="stat-value" id="stat-js">23</div>
-                    <div class="stat-label">JS Files</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon other"><i class="fas fa-images"></i></div>
-                    <div class="stat-value" id="stat-other">23</div>
-                    <div class="stat-label">Other Assets</div>
-                </div>
+          <button type="button" data-side-filter="3d" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_in_ar</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">3D Models</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">نماذج ثلاثية الأبعاد</span>
             </div>
+          </button>
 
-            <!-- File Grid -->
-            <div class="file-grid" id="fileList"></div>
-
-            <!-- Empty State -->
-            <div class="empty-state" id="emptyState">
-                <i class="fas fa-search empty-icon"></i>
-                <h3>No files found</h3>
-                <p>Try adjusting your search or filter criteria.</p>
+          <button type="button" data-side-filter="industrial" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">precision_manufacturing</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">Engineering</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">الهندسة</span>
             </div>
-        </main>
-    </div>
+          </button>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-        <div class="footer-brand">
-            <i class="fas fa-cube"></i>
-            <strong>NexusFiles</strong>
+          <button type="button" data-side-filter="tools" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">terminal</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">Software</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">البرمجيات</span>
+            </div>
+          </button>
+
+          <button type="button" id="openAboutBtn" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">badge</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">About Me</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">عني</span>
+            </div>
+          </button>
+
+          <button type="button" id="openContactBtn" class="side-nav-btn flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded-DEFAULT text-dark-on-surface-variant hover:bg-dark-surface-container hover:text-dark-on-surface text-start transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">alternate_email</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-lg" class="text-label-lg leading-tight">Contact</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant leading-tight">اتصل بي</span>
+            </div>
+          </button>
         </div>
-        <p>Created with <i class="fas fa-heart" style="color:#ec4899"></i> by <strong>alaamohammed864</strong> © 2024</p>
-        <p style="margin-top:8px; font-size:0.85rem">Axiom Engineering Suite • File Manager v2.2 • GitHub Pages Ready</p>
-    </footer>
 
-    <!-- Toast -->
-    <div class="toast" id="toast">
-        <i class="fas fa-check-circle"></i>
-        <span id="toastMsg">Ready!</span>
+        <!-- Quote & Wireframe Globe -->
+        <div class="hidden lg:flex flex-col gap-gutter-md pt-gutter-lg border-t border-dark-outline-variant">
+          <blockquote class="flex flex-col gap-gutter-xs">
+            <p data-design-text-token="body-sm" class="text-body-sm italic text-dark-on-surface">
+              &#34;Dream Big .. Build Better .. Innovate Always ..&#34;
+            </p>
+            <cite data-design-text-token="body-sm" class="text-body-sm not-italic text-dark-secondary">Alaa Mohammed</cite>
+          </blockquote>
+          <div class="flex items-center justify-center opacity-70">
+            <svg viewBox="0 0 120 120" class="w-24 h-24 text-dark-primary" fill="none" stroke="currentColor" stroke-width="1">
+              <circle cx="60" cy="60" r="46"></circle>
+              <ellipse cx="60" cy="60" rx="22" ry="46"></ellipse>
+              <ellipse cx="60" cy="60" rx="46" ry="18"></ellipse>
+              <line x1="14" y1="60" x2="106" y2="60"></line>
+              <line x1="60" y1="14" x2="60" y2="106"></line>
+            </svg>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Center Workspace: Hero + Filters + 12 Project Cards -->
+      <main class="lg:col-span-8 p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Hero Banner -->
+        <section class="relative rounded-xl overflow-hidden border border-dark-outline-variant bg-dark-surface-container-low">
+          <div class="grid grid-cols-1 md:grid-cols-12 items-center">
+            <div class="md:col-span-7 p-gutter-xl flex flex-col gap-gutter-md z-10">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary tracking-wider">/// ENGINEERING × TECHNOLOGY × DESIGN × INNOVATION /////</span>
+              </div>
+
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface uppercase tracking-tight leading-none text-balance">
+                <span data-design-text-token="display-lg" class="block">ENGINEERING</span>
+                <span data-design-text-token="display-lg" class="block text-dark-primary">THE DIGITAL FRONTIER</span>
+              </h1>
+
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface text-pretty border-s-2 border-dark-secondary ps-gutter-md" dir="rtl">
+                أحول الأنظمة الهندسية المعقدة إلى تجارب رقمية تفاعلية
+              </p>
+
+              <!-- Domain Capability Pills -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button type="button" data-pill-filter="industrial" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">science</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm">Materials Engineering</span>
+                </button>
+                <button type="button" data-pill-filter="pid" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">factory</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm">Industrial Digitalization</span>
+                </button>
+                <button type="button" data-pill-filter="3d" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">deployed_code</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm">Interactive 3D</span>
+                </button>
+                <button type="button" data-pill-filter="tools" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">code</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm">Software Engineering</span>
+                </button>
+              </div>
+
+              <!-- Hero CTAs -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button id="exploreProjectsBtn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-secondary-container text-dark-on-secondary-container font-body font-medium hover:bg-dark-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">rocket_launch</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Explore My Projects</span>
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">north_east</span>
+                </button>
+
+                <button id="watchDemoBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">play_circle</span>
+                  <span data-design-text-token="label-lg" class="text-label-lg">Watch Demo</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Hero Visual -->
+            <div class="md:col-span-5 h-64 md:h-full relative overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOozC69XCEWuZyE8vVYJp4HGkbuS86gwaJv4sHgxBDV8iahOtgc4DqEVye0e9nYpWCzdmHoBGLHanIRG_RArbnMw5wszV6nODhTbOsf2N2pA6_z3WDd_g8WkIQ2PNrvS0HAFufoLRfm7X6nWGiXUL9Be57_nn99kIvpeeoSfIxGfDuh3d1Gjwn7Ngiv0lfyM0-q6SlYvEi3mpu7LdGrvu0cWDebwTtjOk3-V_WqO1y1Wrio_yJHq2kqaaWqAs" alt="Industrial Digital Twin Refinery and Holographic Globe" class="w-full h-full object-cover" data-stitch-original-src="347e43dddd6fb10a===../../images/hero_refinery_globe.jpg">
+              <div class="absolute inset-0 bg-gradient-to-r from-dark-surface-container-low via-transparent to-transparent"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Category Filter Bar & Search -->
+        <section id="projectsSection" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md bg-dark-surface-container-low border border-dark-outline-variant rounded-lg p-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Project Categories">
+              <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-primary-container text-dark-on-primary-container font-medium transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">factory</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">INDUSTRIAL (12)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="3d" class="filter-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">view_in_ar</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">3D &amp; DIGITAL TWIN</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="cad" class="filter-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">build</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">CAD-CAM</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="pid" class="filter-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">speed</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">CONTROL &amp; P&amp;ID</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-filter="tools" class="filter-tab inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-body-md text-dark-primary" aria-hidden="true">settings</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">ENGINEERING TOOLS</span>
+              </button>
+            </div>
+
+            <!-- Searchbar -->
+            <form id="projectSearchForm" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-surface-container border border-dark-outline-variant focus-within:border-dark-primary transition-colors duration-state-change">
+              <button type="submit" aria-label="Submit search" class="text-dark-on-surface-variant hover:text-dark-primary inline-flex items-center">
+                <span class="material-symbols-outlined text-title-md">search</span>
+              </button>
+              <input id="projectSearchInput" type="search" aria-label="Search Projects" placeholder="Search Projects..." class="bg-transparent border-0 p-0 text-body-md text-dark-on-surface placeholder:text-dark-on-surface-variant focus:ring-0 w-44">
+            </form>
+          </div>
+
+          <!-- 12 Project Cards Grid -->
+          <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Cards rendered by inline script for clean filtering & repo linking -->
+          </div>
+
+          <!-- Empty Search State -->
+          <div id="emptyProjectsState" class="hidden rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-xl text-center">
+            <p data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface mb-gutter-xs">No matching repository projects found</p>
+            <p data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface-variant mb-gutter-md">Try clearing your search or selecting Industrial (All).</p>
+            <button id="resetFiltersBtn" type="button" class="px-gutter-md py-gutter-xs rounded-DEFAULT bg-dark-primary-container text-dark-on-primary-container text-label-lg font-medium">
+              <span data-design-text-token="label-lg">Show All 12 Projects</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Telemetry Sidebar -->
+      <aside class="lg:col-span-2 bg-dark-surface-container-lowest border-t lg:border-t-0 lg:border-s border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-lg">
+
+        <!-- Engineering Domains -->
+        <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">bar_chart</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Engineering Domains</h2>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="3" class="text-dark-primary"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">Materials Engineering</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">95%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="5" class="text-dark-success"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">Process Engineering</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">92%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="6" class="text-dark-secondary"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">Control Systems</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">90%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="7" class="text-dark-tertiary"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">3D Modeling &amp; Sim</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">88%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="4" class="text-dark-primary"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">Web Development</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">93%</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <svg class="w-5 h-5" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" class="text-dark-surface-container-highest"></circle>
+                  <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="56.5" stroke-dashoffset="9" class="text-dark-success"></circle>
+                </svg>
+                <span data-design-text-token="body-sm" class="text-body-sm text-dark-on-surface">AI &amp; Automation</span>
+              </div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-on-surface">85%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- System Overview -->
+        <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">System Overview</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-primary">3D TWIN</span>
+          </div>
+          <a href="https://github.com/alaamohammed864/NEW14-4-2024/blob/main/zubair_3d_v3_complete.html" target="_blank" rel="noopener noreferrer" class="block rounded-DEFAULT overflow-hidden border border-dark-outline-variant hover:border-dark-primary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHgTQ3JNEdCQoGp1hYQ1Bngk3hE-qP4JSrjmoS3QG4fJNKaz_HSyX9TKNI99IlgwNDeHUB23bbUhXydXUwHkJ0t6u3pnxWpZEYJZRP15zW8SVqGsP-clSHae691_CjElBYJFC0gkI8upqnnHia5Hcew5fOoX_DHWUCcuIBJ2jvXbEkJw3LdlMftmyuAtVBTGj7okOqjQP0sDYSuI6d2esChLzp41MOGdVZI7oU52D8FQ_H-ir63lKWNzzfLFmU" alt="Zubair 3D Digital Twin Facility Overview" class="w-full h-28 object-cover" data-stitch-original-src="acb9cb0b585b4651===../../images/thumb_zubair_facility.jpg">
+          </a>
+        </section>
+
+        <!-- Live Activity Sparkline -->
+        <section class="rounded-lg bg-dark-surface-container border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Live Activity</h2>
+              <span class="w-2 h-2 rounded-full bg-dark-success"></span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums text-dark-success">67+ FILES</span>
+          </div>
+          <svg viewBox="0 0 220 52" class="w-full h-12 text-dark-success" fill="none">
+            <polyline points="4,42 22,34 40,38 58,24 76,30 94,16 112,26 130,18 148,22 166,10 184,20 202,12 216,16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+          </svg>
+        </section>
+      </aside>
     </div>
 
-    <script>
-        // ===== GitHub Pages Configuration =====
-        const GITHUB_PAGES_BASE = 'https://alaamohammed864.github.io/NEW14-4-2024/';
-        const REPO_URL = 'https://github.com/alaamohammed864/NEW14-4-2024';
+    <!-- Bottom Repository Status Bar -->
+    <footer class="bg-dark-surface-container-lowest border-t border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="https://github.com/alaamohammed864/NEW14-4-2024" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs text-dark-on-surface hover:text-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">alaamohammed864/NEW14-4-2024</span>
+          </a>
+          <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">html</span>
+            <span data-design-text-token="body-sm" class="text-body-sm tabular-nums">HTML Projects: 12+</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">devices</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Responsive Design</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">rocket_launch</span>
+            <span data-design-text-token="body-sm" class="text-body-sm">Built with Passion</span>
+          </span>
+        </div>
 
-        // ===== File Database - All files in root directory =====
-        const files = [
-            // === HTML Files (56) ===
-            { name: "INDEX.html", category: "html", size: "24 KB" },
-            { name: "AXIOM Engineering Suite - Single File Application.html", category: "html", size: "156 KB" },
-            { name: "axiom-engineering-suite.html", category: "html", size: "142 KB" },
-            { name: "axiom-engineering-site.html", category: "html", size: "98 KB" },
-            { name: "axiom-engineering.html", category: "html", size: "87 KB" },
-            { name: "axiom_engineering_site.html", category: "html", size: "95 KB" },
-            { name: "axiom-pid-3d.html", category: "html", size: "210 KB" },
-            { name: "pid_3d.html", category: "html", size: "198 KB" },
-            { name: "pid_3d_flue_gas.html", category: "html", size: "224 KB" },
-            { name: "pid_3d_professional.html", category: "html", size: "267 KB" },
-            { name: "pid_diagram.html", category: "html", size: "145 KB" },
-            { name: "3d.html", category: "html", size: "178 KB" },
-            { name: "ccpp_3d_enhanced.html", category: "html", size: "189 KB" },
-            { name: "oil_refinery_3d_interactive.html", category: "html", size: "312 KB" },
-            { name: "refinery3d.html", category: "html", size: "298 KB" },
-            { name: "zubair_3d_v3_complete.html", category: "html", size: "276 KB" },
-            { name: "zubair_hac_3d.html", category: "html", size: "245 KB" },
-            { name: "cdu04-digital-twin.html", category: "html", size: "334 KB" },
-            { name: "robotic-twin-dashboard.html", category: "html", size: "287 KB" },
-            { name: "robot-factory.html", category: "html", size: "198 KB" },
-            { name: "robot-factory-v2.html", category: "html", size: "215 KB" },
-            { name: "vibe-coding-robotics.html", category: "html", size: "167 KB" },
-            { name: "particle-vortex.html", category: "html", size: "156 KB" },
-            { name: "particle-vortex (1).html", category: "html", size: "156 KB" },
-            { name: "ccpp_infographic.html", category: "html", size: "134 KB" },
-            { name: "distillation-dashboard.html", category: "html", size: "245 KB" },
-            { name: "liftplan_autodesk.html", category: "html", size: "189 KB" },
-            { name: "CAD.html", category: "html", size: "167 KB" },
-            { name: "CAM31.html", category: "html", size: "145 KB" },
-            { name: "CAD_CAM_Studio_Pro1_v31.html", category: "html", size: "178 KB" },
-            { name: "Studio_Pro_v32.html", category: "html", size: "182 KB" },
-            { name: "Enterprise.html", category: "html", size: "198 KB" },
-            { name: "IQ Enterprise.html", category: "html", size: "203 KB" },
-            { name: "TriageIQ_Enterprise.html", category: "html", size: "234 KB" },
-            { name: "xiom_nuclear_suite.html", category: "html", size: "267 KB" },
-            { name: "xiom_nuclear_suite1.html", category: "html", size: "267 KB" },
-            { name: "xiom_nuclear_suite_v4.html", category: "html", size: "289 KB" },
-            { name: "Iraq_Apps_Interactive_v3.html", category: "html", size: "156 KB" },
-            { name: "SmartPOS.html", category: "html", size: "134 KB" },
-            { name: "vitalflow-ai-main.html", category: "html", size: "178 KB" },
-            { name: "basra-learn-hub-main.html", category: "html", size: "145 KB" },
-            { name: "home.html", category: "html", size: "98 KB" },
-            { name: "dex.html", category: "html", size: "112 KB" },
-            { name: "heath.html", category: "html", size: "87 KB" },
-            { name: "phy.html", category: "html", size: "92 KB" },
-            { name: "strucal.html", category: "html", size: "105 KB" },
-            { name: "vrt.html", category: "html", size: "118 KB" },
-            { name: "checken.html", category: "html", size: "76 KB" },
-            { name: "lkj.html", category: "html", size: "45 KB" },
-            { name: "oytr.html", category: "html", size: "43 KB" },
-            { name: "ytg.html", category: "html", size: "41 KB" },
-            { name: "New Text Document.html", category: "html", size: "12 KB" },
-            { name: "New Text Document1.html", category: "html", size: "12 KB" },
-            { name: "New T1ext Document.html", category: "html", size: "12 KB" },
-            { name: "New Text 1Document.html", category: "html", size: "12 KB" },
-            { name: "New Text Docu1ment.html", category: "html", size: "12 KB" },
-            { name: "ne1w 1.html", category: "html", size: "14 KB" },
-            { name: "new 1.html", category: "html", size: "14 KB" },
-            { name: "new 2.html", category: "html", size: "14 KB" },
-            { name: "new 3.html", category: "html", size: "14 KB" },
-            { name: "Qwen_fixed_v2.html", category: "html", size: "89 KB" },
-            { name: "Qwen_html_20260321_m0jbnha8s.html", category: "html", size: "124 KB" },
-            { name: "Qwen_html_20260410_azvswqv8v.html", category: "html", size: "156 KB" },
-            { name: "Qwen_html_20260410_hgexs6tc7.html", category: "html", size: "167 KB" },
-            { name: "blackbox-output-code.html", category: "html", size: "98 KB" },
-            
-            // === JavaScript Files (23) ===
-            { name: "react.js", category: "js", size: "45 KB" },
-            { name: "react_jsx-runtime.js", category: "js", size: "12 KB" },
-            { name: "react_jsx-dev-runtime.js", category: "js", size: "14 KB" },
-            { name: "lucide-react.js", category: "js", size: "234 KB" },
-            { name: "@react-three_fiber.js", category: "js", size: "178 KB" },
-            { name: "@react-three_drei.js", category: "js", size: "312 KB" },
-            { name: "@tanstack_react-query.js", category: "js", size: "145 KB" },
-            { name: "@radix-ui_react-toast.js", category: "js", size: "34 KB" },
-            { name: "@radix-ui_react-tooltip.js", category: "js", size: "42 KB" },
-            { name: "next-themes.js", category: "js", size: "28 KB" },
-            { name: "class-variance-authority.js", category: "js", size: "18 KB" },
-            { name: "clsx.js", category: "js", size: "8 KB" },
-            { name: "hls-J3KQFUCH.js", category: "js", size: "156 KB" },
-            { name: "chat.js", category: "js", size: "67 KB" },
-            { name: "eslint.config.js", category: "js", size: "4 KB" },
-            { name: "postcss.config.js", category: "js", size: "2 KB" },
-            { name: "chunk-ALOMATP7.js", category: "js", size: "89 KB" },
-            { name: "chunk-BDRZ4532.js", category: "js", size: "76 KB" },
-            { name: "chunk-FGBNOIQX.js", category: "js", size: "92 KB" },
-            { name: "chunk-KBTYAULA.js", category: "js", size: "104 KB" },
-            { name: "chunk-NFR4I2VH.js", category: "js", size: "87 KB" },
-            { name: "chunk-OTHSB3H2.js", category: "js", size: "95 KB" },
-            { name: "chunk-QCHXOAYK.js", category: "js", size: "112 KB" },
-            
-            // === CSS/Styles Files (4) ===
-            { name: "index.css", category: "css", size: "34 KB" },
-            { name: "App.css", category: "css", size: "28 KB" },
-            { name: "chat.css", category: "css", size: "18 KB" },
-            { name: "postcss.config.js", category: "css", size: "2 KB" },
-            
-            // === JSX/TSX Files (3) ===
-            { name: "App.jsx", category: "jsx", size: "45 KB" },
-            { name: "TriageIQ_v7.jsx", category: "jsx", size: "67 KB" },
-            { name: "skeleton.tsx", category: "tsx", size: "12 KB" },
-            
-            // === Images & Assets (2) ===
-            { name: "PipingandInstrumentationIllustration-1_1280x.webp", category: "image", size: "456 KB" },
-            { name: "favicon.ico", category: "image", size: "15 KB" },
-            
-            // === Documents & Config (14) ===
-            { name: "README.md", category: "doc", size: "8 KB" },
-            { name: "LICENSE", category: "doc", size: "2 KB" },
-            { name: "index.html", category: "html", size: "3 KB" },
-        ];
+        <p data-design-text-token="body-sm" class="text-body-sm italic text-dark-on-surface-variant">
+          Engineering a Smarter, Safer and More Connected World ///
+        </p>
+      </div>
+    </footer>
+  </div>
 
-        // ===== Helper Functions =====
-        function getFileIcon(category) {
-            const icons = {
-                html: '<i class="fas fa-file-code"></i>',
-                js: '<i class="fab fa-js"></i>',
-                css: '<i class="fab fa-css3-alt"></i>',
-                jsx: '<i class="fab fa-react"></i>',
-                tsx: '<i class="fas fa-code"></i>',
-                image: '<i class="fas fa-image"></i>',
-                doc: '<i class="fas fa-file-alt"></i>',
-                other: '<i class="fas fa-file"></i>'
-            };
-            return icons[category] || icons.other;
+  <!-- Interactive Project Inspector Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-dark-scrim/80 flex items-center justify-center p-gutter-lg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-2xl rounded-xl bg-dark-surface-container border border-dark-outline-variant overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-dark-outline-variant bg-dark-surface-container-low">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-title-md text-dark-primary" aria-hidden="true">deployed_code</span>
+          <h3 id="modalTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Project Title</h3>
+        </div>
+        <button id="closeModalBtn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary hover:text-dark-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      </div>
+
+      <div class="p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="rounded-lg overflow-hidden border border-dark-outline-variant bg-dark-surface-container-lowest">
+          <img id="modalThumb" src="https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw" alt="Project preview" class="w-full h-56 object-cover" data-stitch-original-src="53c93c19f416c454===../../images/thumb_pid_simulator.jpg">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span id="modalCategory" data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-md py-gutter-xs rounded-full bg-dark-surface-container-high text-dark-primary border border-dark-outline-variant">CATEGORY</span>
+          <code id="modalFileName" data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">filename.html</code>
+        </div>
+
+        <p id="modalDescription" data-design-text-token="body-md" class="text-body-md text-dark-on-surface-variant text-pretty">
+          Project description.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-end gap-gutter-md pt-gutter-sm border-t border-dark-outline-variant">
+          <a id="modalRawLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-DEFAULT bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">View Raw HTML</span>
+          </a>
+          <a id="modalRepoLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-DEFAULT bg-dark-secondary-container text-dark-on-secondary-container font-medium hover:bg-dark-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="text-label-lg">Open in GitHub Repo</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="53c93c19f416c454===../../images/thumb_pid_simulator.jpg|||f02c90d30c9240c9===../../images/thumb_refinery_3d.jpg|||e4630b069c1c0017===../../images/thumb_cad_cam.jpg|||ca901d0615f9e378===../../images/thumb_robotics_control.jpg|||81576eaf31965e37===../../images/thumb_structural_analysis.jpg|||a03882571ddf856c===../../images/thumb_axiom_engineering.jpg|||d4ea0d0bc0681047===../../images/thumb_process_control_3d.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg|||fdd4965fd9d24fe2===../../images/thumb_gas_flue_3d.jpg|||c73cce275178c0ad===../../images/thumb_nuclear_engineering.jpg|||04d6631ddbbae07d===../../images/thumb_robotics_twin.jpg|||acb9cb0b585b4651===../../images/thumb_zubair_facility.jpg|||347e43dddd6fb10a===../../images/hero_refinery_globe.jpg|||8e48a9b1ed7135bf===../../images/thumb_iraq_apps.jpg">
+    (function () {
+      const REPO_BLOB = "https://github.com/alaamohammed864/NEW14-4-2024/blob/main/";
+      const REPO_RAW = "https://raw.githubusercontent.com/alaamohammed864/NEW14-4-2024/main/";
+
+      const projects = [
+        {
+          id: "pid-simulator",
+          title: "Process P&ID Simulator",
+          file: "pid_3d_professional.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCvmU2iTO0WAibCeiT9xl0TU2GsMSpQLnRFsAJ1bhi9TgEWXIg3isv4b1HjwVemTh_7qwY_KLGPBFI6Mh18NmL_PvgxQ5ht18NR8bAv_yD6H0baupZPafRPFxKFie5MGCb4Mst-TGny9NckuQRqbPmSLfST_fcZMn5UZptYGIts-xNvSbxeSeBe36LxCcdT8RKYSXL-fOTNs8rHIrRnYO4f46_Qp1p2_0OL4kuxFioYCU0KjGMzgmP5bq8LDNw",
+          category: "pid",
+          badge: "P&ID",
+          description: "Interactive Process & Instrumentation Diagram simulator with live flow routing, valve state inspection, and 3D equipment telemetry."
+        },
+        {
+          id: "refinery-3d",
+          title: "Refinery 3D Model",
+          file: "oil_refinery_3d_interactive.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDEXbMAtTgv9Br2SaRY-i9hTul163N3W247_2sSkUoGixGU2kLKhRUq7ut1qAHr-rClIrAhUGQj524B533VZ90-LVJVUi_DWh_-I2EulccuuDXw355P2FEpQ4mHIwAdA5P42c5-lpNR2Q0DURcNThg138BJlVLJVIjl5Rfss0icR_1pytpbRFfHrmNp5Bf7fHjI2sAGE3AvmpAj_LiUyD69k1iZ2xA1Z9i4kKcbv5dTCibPMkBTLxZBtleU",
+          category: "3d",
+          badge: "3D TWIN",
+          description: "Interactive 3D petrochemical refinery digital twin featuring distillation columns, storage tank farms, and real-time unit inspection."
+        },
+        {
+          id: "cad-cam-studio",
+          title: "CAD/CAM Studio",
+          file: "CAD_CAM_Studio_Pro1_v31.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDilVHZSV0NXnq1d5uu7nJb0v59LKetzUpMvZt1xhmcI1VMwBBSPL0csLn5M2Nhu0BOORJWsr0tDPgB7Nmws71vB_qMbqP5doTiC2I-zd7KhnU-LyE49fL3CerE_ogfCEKWUAgVFTSKNGadpESke3GiibJa07X3GV-TPrA31beLa8kiuhZ731b2zl3mg8k5DhFQlXjRs7-4gfb4vIHsvv2-EHwTIAhuSdChTeq73hro82UHt0eS6g",
+          category: "cad",
+          badge: "CAD/CAM",
+          description: "Browser-based CAD/CAM machining studio for toolpath simulation, part geometry inspection, and CNC G-code workflow."
+        },
+        {
+          id: "robotics-control",
+          title: "Robotics Control",
+          file: "robot-factory-v2.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrA_4FtGKkcZCWISyfqpBTf3-12pb_rdSQf4H4czcL42DGYlUGStze0cE59j6EIINDYdpmmp7ziDmdUmn7doF9h4ZL9LxAaPQ4pLJlQCoB0iazWAIBUZuNS_GDBuyX6S0yDpxcsWHx8cdtnRUByrPWSBZwuZhfpgcHnn0fvrnc54nCQU3r32hbwNjGK8TR9kZzf7faz-F_EhtkMEH7LR2I3aoqUQIJwr4vhU6YVbNpmmwG7M__ZUQJ9Ds1APJscBmw",
+          category: "3d",
+          badge: "ROBOTICS",
+          description: "Smart factory robotic arm kinematics and automated assembly cell control interface with live telemetry."
+        },
+        {
+          id: "structural-analysis",
+          title: "Structural Analysis",
+          file: "strucal.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCgOj-JBUUSoJCpNaw2IhFdExBjiaLWkc7ups8-slen7vFaEdPJHg0PXnQT1C61gCCtUOFx8K4aGhevZP9RRC_YAt5H3Rmfx73EBwXmR_71ysdv3Rn76TJ67uF5xvpHUS-7nXFy9J6gkq7VXwh4CSwek2V9HiE_ZLkmJkNs31uO5cSSKHNfO7vCcdMmUwifuvtGaJbF0l-lqJrQHw0honl3swfwXgd98jPe93bWoSdx_uxbh6w1smVVUnt-mhD6IddSyK4",
+          category: "cad",
+          badge: "FEA / CAD",
+          description: "3D structural frame load analysis and steel truss stress visualization tool for civil and materials engineering."
+        },
+        {
+          id: "axiom-engineering",
+          title: "AXIOM Engineering",
+          file: "AXIOM Engineering Suite - Single File Application.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDVN6w3DFCspgsoZ08DfKZOS2sNP0-Y5qu-_GXoxaOBLwqB35Z70T1kechhuMSl5om0T3-8jsEdB28RjLlVj8sqxZM9h4uFvQ02oR7aShqYfNc5wxip8nTJUbb1FZZ6bv4Rsq_i1gufa_1a6q2pBzwjB914FmlEzJVrWw7R864qGAKIbEaN4c8RBqQqO5ERFm6b8ijgT-2AtQ6JL88HW4c9O07wAIiPmf3pv67ej6o7rSZvv0XnDV3RZZgsrn3u9d5G",
+          category: "tools",
+          badge: "SUITE",
+          description: "Single-file AXIOM Engineering Suite integrating multi-discipline engineering calculators, diagnostics, and control views."
+        },
+        {
+          id: "process-control-3d",
+          title: "3D Process Control",
+          file: "cdu04-digital-twin.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDFij7mLofERChN4FuOvIkaP8mwOpbfLBRK7eg2Hhj1cH2c9o1hGlIz-fQXHcEXI0e7CRjqpLx0hFq_Ym23mt4YdcjkkEQbBuayDxObqGUYOuTiXOdy-DA2SOC94Nic2XD8u2KOgHYI0OOcDESYH1UCPHIqFv5L2fS9gyEWMfUyfpL30Qb7ufHsY6igZLAzFT0zBfIaZUskhun2jwgtj2BZvqHnbxdBsbu6nNp2oyw9Sfg0yg6IKr6aei45I3GA4JCH-Q",
+          category: "pid",
+          badge: "CDU-04",
+          description: "CDU-04 Crude Distillation Unit digital twin with interactive pressure/temperature control loops and vessel monitoring."
+        },
+        {
+          id: "iraq-applications",
+          title: "Iraq Applications",
+          file: "Iraq_Apps_Interactive_v3.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDum3HfrTeSwfqddfCb906ygbQe8atq62nkt4WPS7ySGeH_EeZhn9nkyj3iMXoSwziVzl2xG-WOfBj1YQOf2u3df_Jd1kLNiogLQRk95Xr8DcMpCFCeoUfq9F1MZjVdeDHFPw6FFtskhIoR9xxvOerlo82REMv4sHia61Em6udFGOWywRnwRwb5-GQOOaWibhpzp0gqEpiNzbn05xqRMol59zmMT4tQGErjgQcr97VU7w8YL_d1zaaRTA",
+          category: "tools",
+          badge: "GIS / WEB",
+          description: "Interactive regional engineering & digital applications hub mapped across Iraq's industrial and energy infrastructure."
+        },
+        {
+          id: "gas-flue-3d",
+          title: "3D Gas Flue System",
+          file: "pid_3d_flue_gas.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDWuVYvSDdydzWdZQidENVWfExekB967LV5iSPoDtg2JE0M4R4wPubCTtNVUiIHS_C1QtAYQtNdV35gFijGkzKU8OKTzLLeHDVddRAyPsqD0_PANvamGbPY9iuWR-LasO8q9katQC0q3Io9cmZqNOrDVxK63I2z9_RY71GGincIrTjaZraLUn6c-J-w-xZqssacpn6XrgmLkAcYL4ujCfoCZbqH_itfAZ3bR_0JORPyG5dDHDH_eY1Wn5Q",
+          category: "pid",
+          badge: "3D P&ID",
+          description: "3D flue gas desulfurization and exhaust treatment P&ID visualization with emissions and thermal flow tracking."
+        },
+        {
+          id: "nuclear-engineering",
+          title: "Nuclear Engineering",
+          file: "xiom_nuclear_suite_v4.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrATlB3g9Nl58MbcZdwrd-cHSzVHD0URDsGexb3kfo6-lIqFBxLfvcPqcnRZAVzsPx5lBR_Jm6stQcGPvdc4Z3lwLDovC-O2zvWDe8Pu54GsMFe0Utar-Zi8g7vf8cr31CwkYAbm_o2b18c5bpcSOy_h2EvxbPWlMqzazAscUoj3wWdHxfF-AH7IfqskJN1i7Qf9p9chbVusi1ItMCnKiI-fLt4E_GQNvnUWzl5CnZuJgYw6vEMe7UnwFmhVhhywMkQfBcg",
+          category: "tools",
+          badge: "NUCLEAR",
+          description: "AXIOM Nuclear Engineering Suite v4 featuring reactor thermal-hydraulics monitoring and radiation safety telemetry."
+        },
+        {
+          id: "robotics-digital-twin",
+          title: "Robotics Digital Twin",
+          file: "robotic-twin-dashboard.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrCI-5_rIpr_XgSNUd1GghOlKBR3w5JkA3CYbSEQAuLxKPTZ0kCJJfsIXEbD2GtmdWK9nkm35TmR2CCBKlEGEdwkXujcy23tD0JzlRETbxEDJrH3Gk9F7fU0XIV-0xgBf_ZxKfBfHogUu14Y1gESAxih9dMMa1jU13mvpQfjMm7caUhKDJenn2DWnVRiwK_nOdbcZKo8ZpSzU4XQPjsFI_pS6ntaND4BWkfdz6HMUd82GyCMMIk-WtfiSWwKCgs",
+          category: "3d",
+          badge: "TWIN",
+          description: "Synchronized dual-arm robotics digital twin dashboard with cycle-time analytics and joint-angle telemetry."
+        },
+        {
+          id: "zubair-facility-3d",
+          title: "Zubair Facility 3D",
+          file: "zubair_3d_v3_complete.html",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrAHgTQ3JNEdCQoGp1hYQ1Bngk3hE-qP4JSrjmoS3QG4fJNKaz_HSyX9TKNI99IlgwNDeHUB23bbUhXydXUwHkJ0t6u3pnxWpZEYJZRP15zW8SVqGsP-clSHae691_CjElBYJFC0gkI8upqnnHia5Hcew5fOoX_DHWUCcuIBJ2jvXbEkJw3LdlMftmyuAtVBTGj7okOqjQP0sDYSuI6d2esChLzp41MOGdVZI7oU52D8FQ_H-ir63lKWNzzfLFmU",
+          category: "3d",
+          badge: "FACILITY",
+          description: "Complete 3D spatial digital twin of the Zubair oil & gas production facility, storage tanks, and pipeline network."
         }
+      ];
 
-        function getFileBadge(category) {
-            const badges = {
-                html: '<span class="file-badge badge-html">HTML</span>',
-                js: '<span class="file-badge badge-js">JS</span>',
-                css: '<span class="file-badge badge-css">CSS</span>',
-                jsx: '<span class="file-badge badge-jsx">JSX</span>',
-                tsx: '<span class="file-badge badge-tsx">TSX</span>',
-                image: '<span class="file-badge badge-img">IMG</span>',
-                doc: '<span class="file-badge badge-doc">DOC</span>',
-                other: '<span class="file-badge" style="background:rgba(100,116,139,0.15);color:#64748b">FILE</span>'
-            };
-            return badges[category] || badges.other;
-        }
+      let activeFilter = "all";
+      let searchQuery = "";
+      let isArabic = false;
 
-        // ===== Open File on GitHub Pages =====
-        function openFile(fileName) {
-            const encodedName = encodeURIComponent(fileName.trim());
-            const fileUrl = GITHUB_PAGES_BASE + encodedName;
-            
-            // فتح الملف في نافذة جديدة
-            window.open(fileUrl, '_blank', 'noopener,noreferrer');
-            showToast(`🔗 Opening: ${fileName}`);
-        }
+      const grid = document.getElementById("projectsGrid");
+      const emptyState = document.getElementById("emptyProjectsState");
+      const searchInput = document.getElementById("projectSearchInput");
+      const modal = document.getElementById("projectModal");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalThumb = document.getElementById("modalThumb");
+      const modalCategory = document.getElementById("modalCategory");
+      const modalFileName = document.getElementById("modalFileName");
+      const modalDescription = document.getElementById("modalDescription");
+      const modalRepoLink = document.getElementById("modalRepoLink");
+      const modalRawLink = document.getElementById("modalRawLink");
 
-        // ===== Copy File Link =====
-        function copyFileLink(fileName) {
-            const encodedName = encodeURIComponent(fileName.trim());
-            const fileUrl = GITHUB_PAGES_BASE + encodedName;
-            
-            navigator.clipboard.writeText(fileUrl).then(() => {
-                showToast('🔗 Link copied to clipboard!');
-            }).catch(() => {
-                showToast('⚠️ Failed to copy link', 'warning');
-            });
-        }
-
-        // ===== Render Files =====
-        function renderFiles(fileList) {
-            const container = document.getElementById('fileList');
-            container.innerHTML = '';
-            
-            if (fileList.length === 0) {
-                document.getElementById('emptyState').classList.add('show');
-                return;
-            }
-            
-            document.getElementById('emptyState').classList.remove('show');
-            
-            fileList.forEach((file, index) => {
-                const card = document.createElement('div');
-                card.className = 'file-card';
-                card.dataset.category = file.category;
-                card.style.animationDelay = `${Math.min(index * 0.02, 0.3)}s`;
-                
-                // Escape single quotes for inline onclick
-                const safeName = file.name.replace(/'/g, "\\'");
-                
-                card.innerHTML = `
-                    <div class="file-header">
-                        <div class="file-icon ${file.category}">${getFileIcon(file.category)}</div>
-                        <div class="file-actions">
-                            <button class="file-action-btn" title="Open File" 
-                                    onclick="event.stopPropagation(); openFile('${safeName}')">
-                                <i class="fas fa-external-link-alt"></i>
-                            </button>
-                            <button class="file-action-btn" title="Copy Link" 
-                                    onclick="event.stopPropagation(); copyFileLink('${safeName}')">
-                                <i class="fas fa-link"></i>
-                            </button>
-                        </div>
-                    </div>
-                    <div class="file-name" title="${file.name}">${file.name}</div>
-                    <div class="file-path" title="${GITHUB_PAGES_BASE}">${GITHUB_PAGES_BASE}</div>
-                    <div class="file-meta">
-                        <span>${file.size}</span>
-                        ${getFileBadge(file.category)}
-                    </div>
-                `;
-                
-                // Click to open file
-                card.addEventListener('click', (e) => {
-                    if (!e.target.closest('.file-action-btn')) {
-                        openFile(file.name);
-                    }
-                });
-                
-                container.appendChild(card);
-            });
-        }
-
-        // ===== Filter Functions =====
-        function filterFiles() {
-            const input = document.getElementById('searchInput').value.toLowerCase();
-            const activeCategory = document.querySelector('.nav-item.active')?.dataset?.filter || 'all';
-            
-            const filtered = files.filter(file => {
-                const matchesSearch = file.name.toLowerCase().includes(input);
-                const matchesCategory = activeCategory === 'all' || file.category === activeCategory;
-                return matchesSearch && matchesCategory;
-            });
-            
-            renderFiles(filtered);
-            updateCounts(filtered);
-        }
-
-        function filterCategory(category, element) {
-            // Update nav active state
-            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
-            if (element) element.classList.add('active');
-            
-            // Update chips active state
-            document.querySelectorAll('.chip').forEach(el => el.classList.remove('active'));
-            document.querySelector(`.chip[data-filter="${category}"]`)?.classList.add('active');
-            
-            // Filter and render
-            const filtered = category === 'all' ? files : files.filter(f => f.category === category);
-            renderFiles(filtered);
-            updateCounts(filtered);
-            
-            // Clear search
-            document.getElementById('searchInput').value = '';
-        }
-
-        function updateCounts(fileList) {
-            const counts = { all: fileList.length, html: 0, js: 0, css: 0, other: 0 };
-            fileList.forEach(f => {
-                if (f.category === 'html') counts.html++;
-                else if (f.category === 'js') counts.js++;
-                else if (['css','jsx','tsx'].includes(f.category)) counts.css++;
-                else counts.other++;
-            });
-            
-            document.getElementById('count-all').textContent = counts.all;
-            document.getElementById('count-html').textContent = counts.html;
-            document.getElementById('count-js').textContent = counts.js;
-            document.getElementById('count-css').textContent = counts.css;
-            document.getElementById('count-other').textContent = counts.other;
-            
-            // Update stats
-            document.getElementById('stat-total').textContent = counts.all;
-            document.getElementById('stat-html').textContent = counts.html;
-            document.getElementById('stat-js').textContent = counts.js;
-            document.getElementById('stat-other').textContent = counts.css + counts.other;
-            document.getElementById('totalFiles').textContent = counts.all;
-        }
-
-        // ===== Toast Notification =====
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toastMsg');
-            const toastIcon = toast.querySelector('i');
-            
-            toastMsg.innerHTML = message;
-            
-            if (type === 'warning') {
-                toast.style.borderLeftColor = 'var(--warning)';
-                toastIcon.className = 'fas fa-exclamation-triangle';
-                toastIcon.style.color = 'var(--warning)';
-            } else if (type === 'info') {
-                toast.style.borderLeftColor = 'var(--info)';
-                toastIcon.className = 'fas fa-info-circle';
-                toastIcon.style.color = 'var(--info)';
-            } else {
-                toast.style.borderLeftColor = 'var(--success)';
-                toastIcon.className = 'fas fa-check-circle';
-                toastIcon.style.color = 'var(--success)';
-            }
-            
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3500);
-        }
-
-        // ===== Utility Functions =====
-        function refreshPage() {
-            window.location.reload();
-        }
-
-        function openRepo() {
-            window.open(REPO_URL, '_blank', 'noopener,noreferrer');
-        }
-
-        function showAbout() {
-            showToast('👤 NexusFiles v2.2<br>Created by alaamohammed864<br>GitHub Pages Enabled ✨', 'info');
-        }
-
-        // ===== Initialize =====
-        document.addEventListener('DOMContentLoaded', () => {
-            renderFiles(files);
-            updateCounts(files);
-            showToast('📁 102 files loaded • Click any file to open on GitHub Pages');
-            
-            // Keyboard shortcut for search
-            document.addEventListener('keydown', (e) => {
-                if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
-                    e.preventDefault();
-                    document.getElementById('searchInput').focus();
-                }
-            });
+      function renderCards() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = projects.filter((p) => {
+          const matchesCat = activeFilter === "all" || p.category === activeFilter;
+          const matchesSearch = !q || p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q) || p.badge.toLowerCase().includes(q);
+          return matchesCat && matchesSearch;
         });
-    </script>
-</body>
-</html>
+
+        grid.innerHTML = "";
+        if (filtered.length === 0) {
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+
+        filtered.forEach((p) => {
+          const encodedFile = encodeURIComponent(p.file).replace(/%2F/g, "/");
+          const repoUrl = REPO_BLOB + encodedFile;
+
+          const card = document.createElement("article");
+          card.setAttribute("data-component-id", "card-interactive");
+          card.setAttribute("data-component-type", "card");
+          card.setAttribute("data-component-variant", "interactive");
+          card.className = "group h-full rounded-lg bg-dark-surface-container border border-dark-outline-variant overflow-hidden hover:border-dark-primary focus-within:border-dark-primary transition-colors duration-state-change flex flex-col";
+
+          card.innerHTML = `
+            <button type="button" class="relative aspect-video bg-dark-surface-container-lowest overflow-hidden text-start cursor-pointer w-full" data-open-modal="${p.id}">
+              <img src="${p.thumb}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" />
+              <div class="absolute top-2 left-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-dark-secondary-container text-dark-on-secondary-container font-label text-label-sm">
+                <span>HTML5</span>
+              </div>
+              <div class="absolute top-2 right-2 inline-flex items-center px-2 py-0.5 rounded-sm bg-dark-surface-container-lowest/90 text-dark-primary font-label text-label-sm border border-dark-outline-variant">
+                <span>${p.badge}</span>
+              </div>
+            </button>
+            <header class="px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm bg-dark-surface-container-low mt-auto border-t border-dark-outline-variant">
+              <button type="button" data-open-modal="${p.id}" class="text-start flex-1 hover:text-dark-primary transition-colors duration-state-change">
+                <h3 data-design-text-token="body-md" class="text-body-md font-medium text-dark-on-surface">${p.title}</h3>
+              </button>
+              <a href="${repoUrl}" target="_blank" rel="noopener noreferrer" aria-label="Open ${p.file} on GitHub" class="inline-flex items-center justify-center text-dark-on-surface-variant hover:text-dark-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">open_in_new</span>
+              </a>
+            </header>
+          `;
+
+          card.querySelectorAll("[data-open-modal]").forEach((btn) => {
+            btn.addEventListener("click", () => openProjectModal(p));
+          });
+
+          grid.appendChild(card);
+        });
+      }
+
+      function openProjectModal(p) {
+        const encodedFile = encodeURIComponent(p.file).replace(/%2F/g, "/");
+        modalTitle.textContent = p.title;
+        modalThumb.src = p.thumb;
+        modalThumb.alt = p.title;
+        modalCategory.textContent = p.badge;
+        modalFileName.textContent = p.file;
+        modalDescription.textContent = p.description;
+        modalRepoLink.href = REPO_BLOB + encodedFile;
+        modalRawLink.href = REPO_RAW + encodedFile;
+        modal.classList.remove("hidden");
+      }
+
+      function closeModal() {
+        modal.classList.add("hidden");
+      }
+
+      function setActiveFilter(filter) {
+        activeFilter = filter;
+        document.querySelectorAll(".filter-tab").forEach((tab) => {
+          const isMatch = tab.getAttribute("data-filter") === filter;
+          tab.setAttribute("aria-selected", isMatch ? "true" : "false");
+          if (isMatch) {
+            tab.classList.remove("bg-dark-surface-container", "border", "border-dark-outline-variant", "text-dark-on-surface");
+            tab.classList.add("bg-dark-primary-container", "text-dark-on-primary-container");
+          } else {
+            tab.classList.remove("bg-dark-primary-container", "text-dark-on-primary-container");
+            tab.classList.add("bg-dark-surface-container", "border", "border-dark-outline-variant", "text-dark-on-surface");
+          }
+        });
+        renderCards();
+      }
+
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => setActiveFilter(tab.getAttribute("data-filter")));
+      });
+
+      document.querySelectorAll("[data-side-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setActiveFilter(btn.getAttribute("data-side-filter"));
+          document.getElementById("projectsSection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      document.querySelectorAll("[data-pill-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const f = btn.getAttribute("data-pill-filter");
+          setActiveFilter(f === "industrial" ? "all" : f);
+          document.getElementById("projectsSection").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+
+      document.getElementById("projectSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderCards();
+      });
+
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        searchQuery = "";
+        searchInput.value = "";
+        setActiveFilter("all");
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      document.getElementById("exploreProjectsBtn").addEventListener("click", () => {
+        document.getElementById("projectsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("liveProjectsBtn").addEventListener("click", () => {
+        document.getElementById("projectsSection").scrollIntoView({ behavior: "smooth" });
+      });
+
+      document.getElementById("watchDemoBtn").addEventListener("click", () => {
+        openProjectModal(projects[1]);
+      });
+
+      document.getElementById("openAboutBtn").addEventListener("click", () => {
+        openProjectModal({
+          title: "Alaa Mohammed — Materials Engineer & Full-Stack Developer",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDOozC69XCEWuZyE8vVYJp4HGkbuS86gwaJv4sHgxBDV8iahOtgc4DqEVye0e9nYpWCzdmHoBGLHanIRG_RArbnMw5wszV6nODhTbOsf2N2pA6_z3WDd_g8WkIQ2PNrvS0HAFufoLRfm7X6nWGiXUL9Be57_nn99kIvpeeoSfIxGfDuh3d1Gjwn7Ngiv0lfyM0-q6SlYvEi3mpu7LdGrvu0cWDebwTtjOk3-V_WqO1y1Wrio_yJHq2kqaaWqAs",
+          badge: "PROFILE",
+          file: "README / Repository",
+          description: "Materials Engineer and Full-Stack Developer specializing in Industrial Digitalization, 3D Digital Twins, P&ID Simulators, CAD/CAM web applications, and interactive engineering suites."
+        });
+      });
+
+      document.getElementById("openContactBtn").addEventListener("click", () => {
+        openProjectModal({
+          title: "Connect & Collaborate",
+          thumb: "https://lh3.googleusercontent.com/aida/ALJJyrDum3HfrTeSwfqddfCb906ygbQe8atq62nkt4WPS7ySGeH_EeZhn9nkyj3iMXoSwziVzl2xG-WOfBj1YQOf2u3df_Jd1kLNiogLQRk95Xr8DcMpCFCeoUfq9F1MZjVdeDHFPw6FFtskhIoR9xxvOerlo82REMv4sHia61Em6udFGOWywRnwRwb5-GQOOaWibhpzp0gqEpiNzbn05xqRMol59zmMT4tQGErjgQcr97VU7w8YL_d1zaaRTA",
+          badge: "CONTACT",
+          file: "alaamohammed864/NEW14-4-2024",
+          description: "Available for engineering digitalization, 3D web simulation, and full-stack software projects. Explore the full source repository on GitHub."
+        });
+      });
+
+      document.getElementById("langToggleBtn").addEventListener("click", () => {
+        isArabic = !isArabic;
+        document.documentElement.dir = isArabic ? "rtl" : "ltr";
+        const i18nMap = isArabic
+          ? {
+              roleSubtitle: "مهندس مواد | مطور ويب متكامل",
+              navHome: "الرئيسية",
+              navProjects: "المشاريع",
+              navAbout: "عني",
+              navSkills: "المهارات",
+              navContact: "اتصل بي",
+              statusAvailable: "متاح",
+              liveProjects: "المشاريع الحية"
+            }
+          : {
+              roleSubtitle: "Materials Engineer | Full-Stack Developer",
+              navHome: "Home",
+              navProjects: "Projects",
+              navAbout: "About",
+              navSkills: "Skills",
+              navContact: "Contact",
+              statusAvailable: "Available",
+              liveProjects: "Live Projects"
+            };
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18nMap[key]) el.textContent = i18nMap[key];
+        });
+      });
+
+      renderCards();
+    })();
+  </script>
+
+
+</body></html>
